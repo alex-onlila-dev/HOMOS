@@ -1,0 +1,23 @@
+{
+  "$comment": "Sources autorisées. Une source sans licence de cette liste est refusée par le pipeline et par scripts/check-manifest.mjs. Licences en identifiants SPDX.",
+  "allowedLicenses": ["CC0-1.0", "CC-BY-4.0", "CC-BY-SA-4.0", "CC-BY-SA-2.1-JP"],
+  "sources": {
+    "z-anatomy": {
+      "name": "Z-Anatomy",
+      "author": "Projet Z-Anatomy ; export FBX : Lluís Vinent Juanico",
+      "url": "https://www.z-anatomy.com",
+      "downloadUrl": "https://github.com/LluisV/Z-Anatomy/tree/PC-Version/Resources/Models/FBX",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Modèles anatomiques : Z-Anatomy (z-anatomy.com), CC BY-SA 4.0, dérivés de BodyParts3D © The Database Center for Life Science (DBCLS), CC BY-SA 2.1 JP. Modifiés pour l'Homme (décimation, renommage, matériaux) ; les fichiers dérivés restent sous CC BY-SA 4.0."
+    },
+    "bodyparts3d": {
+      "name": "BodyParts3D",
+      "author": "The Database Center for Life Science (DBCLS)",
+      "url": "https://lifesciencedb.jp/bp3d/",
+      "license": "CC-BY-SA-2.1-JP",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.1/jp/",
+      "attribution": "BodyParts3D © The Database Center for Life Science (DBCLS), licence CC BY-SA 2.1 Japon."
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "lhomme",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "postinstall": "node scripts/copy-draco.mjs",
+    "assets:build": "node scripts/build-assets.mjs",
+    "assets:list": "node scripts/build-assets.mjs --list",
+    "assets:check": "node scripts/check-manifest.mjs",
+    "assets:preview": "blender -b --factory-startup --python-exit-code 1 --python pipeline/blender/render_preview.py --",
+    "assets:test": "python3 -m unittest discover -s pipeline/tests"
+  },
+  "dependencies": {
+    "@react-three/drei": "9.114.0",
+    "@react-three/fiber": "8.17.10",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "three": "0.169.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "4.3.3",
+    "vite": "5.4.10"
+  }
+}

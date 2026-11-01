@@ -1,0 +1,148 @@
+{
+  "$comment": "Règles du pipeline Z-Anatomy -> .glb. Les expressions régulières sont insensibles à la casse. Lancer d'abord `npm run assets:list` pour voir les collections réelles du fichier source.",
+  "targetHeight": 1.75,
+  "mergeDistance": 0.00001,
+  "minTrianglesToDecimate": 300,
+  "lods": [
+    { "level": 0, "ratio": 1.0 },
+    { "level": 1, "ratio": 0.35 },
+    { "level": 2, "ratio": 0.1 }
+  ],
+  "draco": { "level": 6, "positionBits": 14, "normalBits": 10, "texcoordBits": 12 },
+
+  "exclude": {
+    "collections": "^references$|insertion|label|annotation",
+    "$namesComment": "Conventions Z-Anatomy : .g groupe, .t/.s étiquette, .j/.i trait d'étiquette, .o*/.e* zone d'origine/insertion musculaire peinte sur l'os, « Cross Section » plan de coupe.",
+    "names": "^(cross section|label|text|line|arrow|camera|light)\\b|\\.(g|t|s|j|i)$|\\.[oe]\\d*[lr]?$|\\bhairs?\\b|^eyelashes\\b"
+  },
+
+  "systems": [
+    {
+      "id": "skin",
+      "label": "Peau",
+      "layer": "skin",
+      "collections": "regions of human body|integument|skin|peau|cutis",
+      "material": "skin"
+    },
+    {
+      "id": "skeleton",
+      "label": "Squelette",
+      "layer": "skeleton",
+      "collections": "skeletal|skeleton|squelette|joint|articul|ligament|cartilage",
+      "material": "bone"
+    },
+    {
+      "id": "muscles",
+      "label": "Muscles",
+      "layer": "muscles",
+      "collections": "muscular|muscle|tendon|fascia",
+      "material": "muscle"
+    },
+    {
+      "id": "nervous",
+      "label": "Système nerveux",
+      "layer": "nerves",
+      "collections": "nervous|nerve|nerf|brain|encephal|spinal|sense organ",
+      "material": "nerve"
+    },
+    {
+      "id": "vascular",
+      "label": "Réseau vasculaire",
+      "layer": "vascular",
+      "collections": "cardiovascular|vascular|arter|vein|veine|lymph",
+      "material": "artery"
+    },
+    {
+      "id": "viscera",
+      "label": "Viscères",
+      "layer": "viscera",
+      "names": "^(heart|cor)(_|$)",
+      "groups": "^heart$",
+      "collections": "visceral|viscer|digestive|respiratory|urinary|genital|reproductive|endocrine|organ",
+      "material": "organ"
+    }
+  ],
+
+  "$materialsComment": "Look « écorché sous verre » : peau très translucide et légèrement froide, muscles rouge saumon satinés, os ivoire, organes roses, artères rouges, veines bleues, nerfs jaunes. Couleurs en sRGB.",
+  "materials": {
+    "skin":      { "color": "#E9EFF3", "roughness": 0.1,  "transmission": 0.95, "ior": 1.4,  "thickness": 0.02, "coat": 0.6, "alpha": 0.2 },
+    "muscle":    { "color": "#B23A33", "roughness": 0.42, "subsurface": 0.25, "sheen": 0.3, "coat": 0.15 },
+    "eye":       { "color": "#F2EEE8", "roughness": 0.08, "coat": 0.8 },
+    "tendon":    { "color": "#E8DCC8", "roughness": 0.35, "subsurface": 0.15, "coat": 0.2 },
+    "bone":      { "color": "#E9E1CC", "roughness": 0.55, "subsurface": 0.05 },
+    "cartilage": { "color": "#D8E2E6", "roughness": 0.3,  "subsurface": 0.3, "coat": 0.3 },
+    "organ":     { "color": "#D88A86", "roughness": 0.38, "subsurface": 0.35, "coat": 0.35 },
+    "heart":     { "color": "#B5322B", "roughness": 0.35, "subsurface": 0.3,  "coat": 0.4 },
+    "liver":     { "color": "#8E3F31", "roughness": 0.35, "subsurface": 0.25, "coat": 0.4 },
+    "lung":      { "color": "#E2A2A6", "roughness": 0.5,  "subsurface": 0.4 },
+    "intestine": { "color": "#D99388", "roughness": 0.4,  "subsurface": 0.35, "coat": 0.35 },
+    "brain":     { "color": "#E7B9B8", "roughness": 0.45, "subsurface": 0.4 },
+    "artery":    { "color": "#D23A2E", "roughness": 0.3,  "coat": 0.4 },
+    "vein":      { "color": "#3F6FCF", "roughness": 0.3,  "coat": 0.4 },
+    "nerve":     { "color": "#E8C547", "roughness": 0.4,  "subsurface": 0.2 },
+    "lymph":     { "color": "#A9C47F", "roughness": 0.4,  "subsurface": 0.3, "coat": 0.2 },
+    "membrane":  { "color": "#EFE6E0", "roughness": 0.25, "transmission": 0.7, "ior": 1.4, "coat": 0.4, "alpha": 0.3 }
+  },
+
+  "$materialRulesComment": "Appliquées sur l'identifiant normalisé, avant le matériau par défaut du système. La première règle qui correspond gagne.",
+  "materialRules": [
+    { "match": "vein|vena|sinus_venosus", "material": "vein" },
+    { "match": "arter|aorta|trunk_pulmonary", "material": "artery" },
+    { "match": "eyeball|cornea|sclera|vitreous|(^|_)(lens|iris|retina)(_|$)", "material": "eye" },
+    { "match": "(^|_)fascia(_|$)|^(pleura|greater_omentum|lesser_omentum|peritoneum|pericardium)(_|$)", "material": "membrane" },
+    { "match": "tendon|aponeuros|retinacul|ligament|labrum|articular_capsule|joint_capsule", "material": "tendon" },
+    { "match": "(^|_)nodes?(_|$)|lymph|thymus|tonsil", "material": "lymph" },
+    { "match": "cartilage|meniscus|disc_intervertebral|intervertebral_disc", "material": "cartilage" },
+    { "match": "^(heart|cor)(_|$)|ventricle|atrium|myocard", "material": "heart" },
+    { "match": "liver|hepar", "material": "liver" },
+    { "match": "lung|pulmo", "material": "lung" },
+    { "match": "intestin|colon|jejun|ileum|duoden|caecum|cecum|rectum", "material": "intestine" },
+    { "match": "brain|cerebr|cerebell|encephal", "material": "brain" }
+  ],
+
+  "$viewPresetsComment": "Préréglages de vue recopiés dans manifest.json pour l'appli. « ecorche » masque la paroi musculaire du tronc pour montrer les organes (vue de référence du projet).",
+  "viewPresets": {
+    "ecorche": {
+      "label": "Écorché",
+      "hide": "^((abdominal_part|clavicular_head|sternocostal_head)_pectoralis_major_muscle|pectoralis_minor_muscle|(external|internal|innermost)_intercostal_muscles|(external|internal)_abdominal_oblique_muscle|(rectus|transversus)_abdominis_muscle|transversus_thoracis_muscle|pyramidalis_muscle|serratus_anterior_muscle|subclavius_muscle|linea_alba|[a-z_]*_fascia|fascia_lata|pleura|greater_omentum|lesser_omentum)(_[LR])?$"
+    }
+  },
+
+  "$organsComment": "Lien vers les organes sélectionnables de l'appli (src/data/anatomy.js -> ORGANS). Testé sur l'identifiant puis sur les groupes parents normalisés (« Brain.g » -> brain), du plus proche au plus lointain.",
+  "organs": {
+    "heart": "^(heart|cor)(_|$)",
+    "lungs": "^(lungs?|pulmo)(_|$)",
+    "liver": "^(liver|hepar)(_|$)",
+    "stomach": "^(stomach|gaster)(_|$)",
+    "intestines": "^(small_intestine|large_intestine|jejunum|ileum|colon|duodenum)(_|$)",
+    "brain": "^(brain|encephalon)(_|$)"
+  },
+  "organMaterials": {
+    "heart": "heart",
+    "lungs": "lung",
+    "liver": "liver",
+    "intestines": "intestine",
+    "brain": "brain"
+  },
+
+  "$aliasesComment": "Nom source (minuscules) -> identifiant imposé. Un alias sans côté reçoit automatiquement _L / _R.",
+  "aliases": {
+    "cor": "heart",
+    "hepar": "liver",
+    "pulmo": "lung",
+    "gaster": "stomach",
+    "encephalon": "brain",
+    "left ventricle": "heart_left_ventricle",
+    "right ventricle": "heart_right_ventricle",
+    "left atrium": "heart_left_atrium",
+    "right atrium": "heart_right_atrium",
+    "right lobe of liver": "liver_right_lobe",
+    "left lobe of liver": "liver_left_lobe",
+    "caudate lobe of liver": "liver_caudate_lobe",
+    "quadrate lobe of liver": "liver_quadrate_lobe",
+    "thoracic aorta": "aorta_thoracic",
+    "abdominal aorta": "aorta_abdominal",
+    "ascending aorta": "aorta_ascending",
+    "arch of aorta": "aorta_arch"
+  }
+}

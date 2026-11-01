@@ -1,0 +1,14 @@
+id,fma_id,label_en
+heart,FMA7088,Heart
+liver,FMA7197,Liver
+stomach,FMA7148,Stomach
+brain,FMA50801,Brain
+spleen,FMA7196,Spleen
+pancreas,FMA7198,Pancreas
+kidney,FMA7203,Kidney
+lung_R,FMA7309,Right lung
+lung_L,FMA7310,Left lung
+aorta,FMA3734,Aorta
+femur,FMA9611,Femur
+urinary_bladder,FMA15900,Urinary bladder
+esophagus,FMA7131,Esophagus
