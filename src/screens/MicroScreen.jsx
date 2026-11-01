@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { DEMO_CELL } from '../data/demo';
 
 const PARTS = [
   { id: 'nucleus', label: 'Noyau & chromatine', color: '#7C6BC9' },
@@ -18,12 +17,49 @@ const MOLECULES = [
 const RECEPTORS = [[350, 58, 350, 42, 350, 38], [540, 108, 551, 96, 554, 93], [626, 285, 642, 285, 647, 285], [160, 118, 150, 106, 147, 103], [78, 300, 62, 302, 57, 302], [360, 502, 360, 518, 360, 523]];
 const MITOS = [[190, 330, 34, 15, -20], [480, 180, 34, 15, 25], [520, 300, 30, 13, -60], [300, 430, 34, 15, 10], [420, 440, 28, 12, -15]];
 
-export default function MicroScreen({ onBack, onPathology }) {
+const STATES = {
+  1: { label: 'Active', pill: 'pill--ok' },
+  2: { label: 'Quiescente · manque d’ATP', pill: 'pill--warn' },
+  3: { label: 'Nécrosée', pill: 'pill--warn' },
+};
+const NO_HAYFLICK = 1;
+
+const hhmm = (minutes) => {
+  const m = Math.floor(minutes);
+  return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+};
+const pct = (v, max) => Math.max(0, Math.min(100, (v / max) * 100));
+const num = (v, d = 1) => v.toLocaleString('fr-FR', { maximumFractionDigits: d });
+
+// Jauges de l'agent suivi dans le moteur (src/sim/engine.js).
+function cellGauges(cell, limits, divides) {
+  const hayflickOff = cell.mutations & NO_HAYFLICK;
+  const division = divides
+    ? {
+      id: 'div',
+      label: 'Divisions · limite de Hayflick',
+      value: hayflickOff ? 100 : pct(cell.divisions, limits.hayflick),
+      text: hayflickOff ? `${cell.divisions} · limite levée` : `${cell.divisions} / ${limits.hayflick}`,
+      color: hayflickOff ? '#DB2777' : '#7C6BC9',
+    }
+    : { id: 'div', label: 'Division', value: 0, text: 'post-mitotique', color: '#7C6BC9' };
+  return [
+    { id: 'atp', label: 'ATP', value: pct(cell.atp, limits.atpMax), text: `${num(cell.atp, 2)} mM`, color: '#EA7A1F' },
+    { id: 'o2', label: 'O₂ local', value: pct(cell.o2, limits.o2Blood), text: `${num(cell.o2)} mmHg`, color: '#0E7C9B' },
+    { id: 'glc', label: 'Glucose', value: pct(cell.glucose, limits.glucoseBlood), text: `${num(cell.glucose, 2)} mM`, color: '#D9A400' },
+    division,
+  ];
+}
+
+export default function MicroScreen({ sim, onBack, onPathology }) {
   const [on, setOn] = useState({ nucleus: true, mito: true, er: true, recep: true });
   const toggle = (id) => setOn((s) => ({ ...s, [id]: !s[id] }));
   const vis = (id) => ({ opacity: on[id] ? 1 : 0, transition: 'opacity .25s' });
-  const cell = DEMO_CELL;
-  const gauges = [...cell.gauges, { id: 'div', label: 'Divisions · limite de Hayflick', value: (cell.divisions / cell.hayflick) * 100, text: `${cell.divisions} / ${cell.hayflick}`, color: '#7C6BC9' }];
+  const cell = sim.tissueSnapshot?.tracked;
+  const limits = sim.tissueSnapshot?.limits;
+  const status = cell?.gone ? { label: 'Lysée', pill: 'pill--idle' } : STATES[cell?.state] ?? { label: '—', pill: 'pill--idle' };
+  const tissue = sim.tissueSnapshot?.tissue;
+  const gauges = cell && !cell.gone ? cellGauges(cell, limits, tissue?.divides) : [];
 
   return (
     <main className="layout">
@@ -47,7 +83,7 @@ export default function MicroScreen({ onBack, onPathology }) {
       </aside>
 
       <section className="stage" aria-label="Vue cellulaire">
-        <svg viewBox="0 0 700 560" style={{ width: '100%', maxWidth: 860, height: 'auto' }} role="img" aria-label="Hépatocyte en coupe : membrane, récepteurs, noyau, mitochondries et réticulum">
+        <svg viewBox="0 0 700 560" style={{ width: '100%', maxWidth: 860, height: 'auto' }} role="img" aria-label={`Illustration générique d’une cellule en coupe (${tissue?.cell ?? 'cellule'}) : membrane, récepteurs, noyau, mitochondries et réticulum`}>
           <path d="M350 60 C500 50 630 150 625 285 C620 420 510 505 355 500 C200 495 80 410 78 280 C76 150 200 70 350 60 Z" fill="#EEF8FB" stroke="#0E7C9B" strokeWidth="4" />
           <path d="M350 76 C490 68 608 160 604 285 C600 405 500 484 355 480 C210 476 100 400 98 280 C96 160 210 84 350 76 Z" fill="none" stroke="#9ED3E3" strokeWidth="1.5" strokeDasharray="4 6" />
           <g style={vis('recep')} stroke="#16A34A" strokeWidth="2.5" fill="#16A34A" strokeLinecap="round">
@@ -69,8 +105,12 @@ export default function MicroScreen({ onBack, onPathology }) {
           <g fill="#0E7C9B">{[[30, 200], [60, 150], [670, 380], [120, 250]].map(([x, y]) => <circle key={`${x}${y}`} cx={x} cy={y} r="4" />)}</g>
         </svg>
 
-        <span className="stage-tag" style={{ right: 24, top: 72, background: 'var(--ink)', color: '#fff' }}>Mitochondrie · production d’ATP</span>
-        <span className="stage-tag" style={{ left: 24, top: 72, background: '#EEEAFD', color: '#4B3A9C' }}>Noyau · ADN intact</span>
+        <span className="stage-tag" style={{ right: 24, top: 72, background: 'var(--ink)', color: '#fff' }}>
+          Mitochondries · {!cell || cell.gone || cell.state === 3 ? 'production arrêtée' : `ATP ${num(cell.atp, 1)} mM`}
+        </span>
+        <span className="stage-tag" style={{ left: 24, top: 72, background: '#EEEAFD', color: '#4B3A9C' }}>
+          Noyau · {cell?.mutations ? 'ADN muté' : 'ADN intact'}
+        </span>
 
         <div className="stage__foot">
           <span className="chip">Échelle 100 000x · agent cellulaire</span>
@@ -81,14 +121,15 @@ export default function MicroScreen({ onBack, onPathology }) {
       <aside className="panel panel--right" aria-label="État de la cellule">
         <div>
           <h2 className="section-title">Cellule</h2>
-          <h1 className="detail-title" style={{ fontSize: 28 }}>{cell.type} #{cell.id}</h1>
-          <span className="pill pill--warn">{cell.state}</span>
+          <h1 className="detail-title" style={{ fontSize: 28 }}>{tissue?.cell ?? 'Cellule'} #{cell?.id ?? '—'}</h1>
+          <div className="detail-sub">{tissue?.label}</div>
+          <span className={`pill ${status.pill}`}>{status.label}{cell?.mutations ? ' · lignée mutante' : ''}</span>
         </div>
 
         <div className="group" style={{ gap: 14 }}>
           {gauges.map((g) => (
             <div key={g.id}>
-              <div className="gauge__head"><span>{g.label}</span><span>{g.text ?? `${g.value} %`}</span></div>
+              <div className="gauge__head"><span>{g.label}</span><span>{g.text}</span></div>
               <div className="gauge__bar" role="meter" aria-label={g.label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(g.value)}>
                 <div style={{ width: `${g.value}%`, background: g.color }} />
               </div>
@@ -99,7 +140,8 @@ export default function MicroScreen({ onBack, onPathology }) {
         <div>
           <h2 className="section-title" style={{ marginBottom: 10 }}>Journal</h2>
           <ul className="log">
-            {cell.log.map((l) => <li key={l.t}><time>{l.t}</time><span>{l.text}</span></li>)}
+            {(cell?.log ?? []).length === 0 && <li><span>Aucun événement depuis le début du suivi.</span></li>}
+            {(cell?.log ?? []).map((l, i) => <li key={i}><time>{hhmm(l.t)}</time><span>{l.text}</span></li>)}
           </ul>
         </div>
 
@@ -108,7 +150,7 @@ export default function MicroScreen({ onBack, onPathology }) {
           <button type="button" className="btn btn--warn" onClick={onPathology}>Induire une mutation ADN</button>
           <button type="button" className="btn btn--ghost" onClick={onBack}>Remonter au tissu</button>
         </div>
-        <div className="footnote">Valeurs simulées (démonstration)</div>
+        <div className="footnote">Jauges en direct de l’agent suivi · l’illustration de la cellule est générique : la vue 3D réelle de chaque type cellulaire arrive à l’étape 5</div>
       </aside>
     </main>
   );

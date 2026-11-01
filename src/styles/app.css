@@ -121,6 +121,7 @@ input[type='range'] { width: 100%; accent-color: var(--accent); }
 .btn--secondary { background: var(--surface); color: var(--ink); border-color: var(--border); }
 .btn--warn { background: var(--warn-soft); color: var(--warn); }
 .btn--ghost { background: transparent; color: var(--ink-2); min-height: 44px; }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
 .footnote { margin-top: auto; font-size: 11px; color: var(--muted); font-family: var(--mono); }
 
 /* Visionneuse */
@@ -128,6 +129,7 @@ input[type='range'] { width: 100%; accent-color: var(--accent); }
 .stage__tools { position: absolute; top: 16px; left: 16px; display: flex; flex-direction: column; gap: 2px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 4px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06); z-index: 2; }
 .stage__tools button { width: 44px; height: 44px; border-radius: 10px; border: none; background: transparent; display: grid; place-items: center; cursor: pointer; }
 .stage__tools button:hover { background: var(--chip); }
+.stage__tools button[aria-pressed='true'] { background: var(--accent-soft); color: var(--accent-ink); }
 .stage__views { position: absolute; top: 16px; right: 16px; z-index: 2; }
 .stage__foot { position: absolute; bottom: 16px; left: 16px; right: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; z-index: 2; pointer-events: none; }
 .chip { font-family: var(--mono); font-size: 12px; color: #475569; background: var(--chip); padding: 6px 10px; border-radius: 8px; }
@@ -147,6 +149,29 @@ input[type='range'] { width: 100%; accent-color: var(--accent); }
 .tile--wide { grid-column: 1 / -1; }
 .topbar__link { min-height: 44px; padding: 0 12px; font-size: 13px; }
 
+/* Aperçu 3D de la sélection */
+.preview { position: relative; height: 240px; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: var(--surface-2); }
+.preview canvas { touch-action: none; }
+
+/* Simulation cardiaque */
+.heart-sim { display: flex; flex-direction: column; gap: 14px; }
+.heart-sim__bar { display: flex; align-items: center; gap: 12px; }
+.heart-sim__phase { margin: 0; font-size: 13px; font-weight: 500; color: var(--ink-2); }
+.heart-sim__phase strong { color: var(--ink); }
+.chart { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.chart__title { font-size: 13px; font-weight: 700; color: var(--ink); }
+.chart__legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.chart__legend i { display: inline-block; width: 12px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+.chart__plot { position: relative; }
+.chart__plot svg { width: 100%; height: auto; display: block; overflow: visible; }
+.chart__grid { stroke: var(--border-soft); stroke-width: 1; }
+.chart__tick { font-family: var(--mono); font-size: 9px; fill: var(--muted); }
+.chart__axis { font-size: 10px; font-weight: 600; fill: var(--muted); }
+.chart__label { font-family: var(--mono); font-size: 10px; fill: var(--ink-2); }
+.chart__crosshair { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.chart__tip { position: absolute; top: 0; transform: translateX(-50%); background: var(--ink); color: #fff; font-family: var(--mono); font-size: 11px; padding: 4px 8px; border-radius: 6px; white-space: nowrap; pointer-events: none; }
+.chart__note { margin: 0; font-size: 12px; color: var(--muted); font-weight: 500; }
+
 /* Sources et licences */
 .source { display: flex; flex-direction: column; gap: 8px; }
 .source__name { margin: 0; font-size: 17px; font-weight: 800; }
@@ -165,6 +190,8 @@ input[type='range'] { width: 100%; accent-color: var(--accent); }
 .timeline__event { position: absolute; top: 6px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; border: 2px solid #fff; }
 .timeline__event--ok { background: var(--ok-dot); }
 .timeline__event--warn { background: var(--warn-dot); }
+.timeline__event--info { background: var(--accent); }
+.timeline__legend time { font-family: var(--mono); font-size: 12px; color: var(--muted); }
 .timeline__head { position: absolute; top: 1px; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; background: #fff; border: 2px solid var(--accent); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.15); }
 .timeline__legend { font-size: 13px; color: var(--ink-2); font-weight: 500; display: flex; flex-wrap: wrap; gap: 12px; }
 .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
@@ -185,7 +212,13 @@ input[type='range'] { width: 100%; accent-color: var(--accent); }
 .o2-scale { height: 10px; border-radius: 5px; background: linear-gradient(90deg, #4C2A6B, #B4456A, #F0904A, #F9E0A0); }
 .o2-labels { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: var(--muted); }
 .stage-tag { position: absolute; font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 8px; }
-.stage svg.tissue { width: 100%; max-width: 900px; height: auto; }
+.legend-swatch { width: 14px; height: 14px; border-radius: 4px; flex: 0 0 auto; }
+
+/* Carte de données du moteur (Méso) */
+.tissue-map { margin: 0; padding: 24px 16px 64px; width: min(100%, 600px); display: flex; flex-direction: column; gap: 10px; }
+.tissue-map canvas { width: 100%; height: auto; image-rendering: pixelated; border-radius: 12px; border: 1px solid var(--border); cursor: crosshair; }
+.tissue-map__scale { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; color: #475569; }
+.tissue-map__scale span { height: 6px; border: 2px solid #475569; border-top: none; }
 
 /* Fenêtre modale */
 .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); display: flex; align-items: center; justify-content: center; padding: 24px; z-index: 50; }
@@ -200,6 +233,7 @@ input[type='range'] { width: 100%; accent-color: var(--accent); }
 .choice strong { font-size: 15px; font-weight: 800; }
 .choice span { font-size: 13px; font-weight: 500; color: var(--muted); }
 .choice[aria-pressed='true'] { border-color: var(--warn-dot); background: var(--warn-soft); }
+.choice:disabled { cursor: not-allowed; opacity: 0.6; }
 .field { display: flex; flex-direction: column; gap: 8px; }
 .field select { height: 46px; padding: 0 12px; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--surface-2); font-weight: 600; font-size: 14px; }
 .fields-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }

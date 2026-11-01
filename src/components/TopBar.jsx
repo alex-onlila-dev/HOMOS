@@ -1,4 +1,5 @@
 import { Logo, Pause, Play } from './Icons';
+import { capitalize } from '../data/tissues';
 
 const SCALES = [
   { id: 'macro', label: 'Macro', zoom: '1x' },
@@ -6,14 +7,16 @@ const SCALES = [
   { id: 'micro', label: 'Micro', zoom: '100 000x' },
 ];
 
-const CRUMBS = {
-  macro: [],
-  meso: [{ id: 'macro', label: 'Corps' }, { label: 'Foie' }, { label: 'Lobule hépatique', current: true }],
-  micro: [{ id: 'macro', label: 'Corps' }, { label: 'Foie' }, { id: 'meso', label: 'Lobule' }, { label: 'Hépatocyte #48 213', current: true }],
-};
+// Fil d'Ariane construit depuis le tissu qui tourne dans le moteur.
+function crumbsFor(scale, tissue, trackedId) {
+  if (scale === 'macro' || !tissue) return [];
+  const organ = { label: capitalize(tissue.region) };
+  if (scale === 'meso') return [{ id: 'macro', label: 'Corps' }, organ, { label: tissue.label, current: true }];
+  return [{ id: 'macro', label: 'Corps' }, organ, { id: 'meso', label: tissue.label }, { label: `${tissue.cell} #${trackedId ?? '—'}`, current: true }];
+}
 
 export default function TopBar({ scale, onScale, sim, onSources }) {
-  const crumbs = CRUMBS[scale];
+  const crumbs = crumbsFor(scale, sim.tissueSnapshot?.tissue, sim.tissueSnapshot?.tracked?.id);
   return (
     <header className="topbar">
       <div className="brand">

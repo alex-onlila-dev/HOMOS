@@ -68,6 +68,10 @@
     "skin":      { "color": "#E9EFF3", "roughness": 0.1,  "transmission": 0.95, "ior": 1.4,  "thickness": 0.02, "coat": 0.6, "alpha": 0.2 },
     "muscle":    { "color": "#B23A33", "roughness": 0.42, "subsurface": 0.25, "sheen": 0.3, "coat": 0.15 },
     "eye":       { "color": "#F2EEE8", "roughness": 0.08, "coat": 0.8 },
+    "eyeClear":  { "color": "#EAF4F8", "roughness": 0.03, "transmission": 0.95, "ior": 1.38, "coat": 1, "alpha": 0.2 },
+    "iris":      { "color": "#6B4E3D", "roughness": 0.4, "coat": 0.5 },
+    "retina":    { "color": "#D9826B", "roughness": 0.45, "subsurface": 0.3 },
+    "gland":     { "color": "#E3B7A0", "roughness": 0.4, "subsurface": 0.3, "coat": 0.2 },
     "tendon":    { "color": "#E8DCC8", "roughness": 0.35, "subsurface": 0.15, "coat": 0.2 },
     "bone":      { "color": "#E9E1CC", "roughness": 0.55, "subsurface": 0.05 },
     "cartilage": { "color": "#D8E2E6", "roughness": 0.3,  "subsurface": 0.3, "coat": 0.3 },
@@ -88,7 +92,11 @@
   "materialRules": [
     { "match": "vein|vena|sinus_venosus", "material": "vein" },
     { "match": "arter|aorta|trunk_pulmonary", "material": "artery" },
-    { "match": "eyeball|cornea|sclera|vitreous|(^|_)(lens|iris|retina)(_|$)", "material": "eye" },
+    { "match": "(^|_)iris(_|$)", "material": "iris" },
+    { "match": "cornea|(^|_)lens(_|$)|vitreous|chamber_eyeball|segment_eyeball|zonular", "material": "eyeClear" },
+    { "match": "(^|_)retina(_|$)", "material": "retina" },
+    { "match": "sclera|eyeball", "material": "eye" },
+    { "match": "lacrimal|nasolacrimal", "material": "gland" },
     { "match": "(^|_)fascia(_|$)|^(pleura|greater_omentum|lesser_omentum|peritoneum|pericardium)(_|$)", "material": "membrane" },
     { "match": "tendon|aponeuros|retinacul|ligament|labrum|articular_capsule|joint_capsule", "material": "tendon" },
     { "match": "(^|_)nodes?(_|$)|lymph|thymus|tonsil", "material": "lymph" },
@@ -115,7 +123,8 @@
     "liver": "^(liver|hepar)(_|$)",
     "stomach": "^(stomach|gaster)(_|$)",
     "intestines": "^(small_intestine|large_intestine|jejunum|ileum|colon|duodenum)(_|$)",
-    "brain": "^(brain|encephalon)(_|$)"
+    "brain": "^(brain|encephalon)(_|$)",
+    "eye": "^eyeball$"
   },
   "organMaterials": {
     "heart": "heart",

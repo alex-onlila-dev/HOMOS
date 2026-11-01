@@ -6,7 +6,7 @@ import { createMaterials, setSkinOpacity } from './materials';
 
 // Organes pairs : le point cliquable se place sur une seule moitié
 // (-1 = côté droit du patient, x négatif) pour ne pas tomber sur le cœur.
-const ANCHOR_HALF = { lungs: -1 };
+const ANCHOR_HALF = { lungs: -1, eye: -1 };
 
 // Remplace les matériaux glTF par les matériaux partagés du manifest (une seule fois par scène).
 function prepare(scene, materials) {
@@ -74,7 +74,7 @@ function computeAnchors(scenes) {
   }));
 }
 
-export default function AnatomyModel({ manifest, layers, skinOpacity, ecorche, selected, onSelect, onAnchors }) {
+export default function AnatomyModel({ manifest, layers, skinOpacity, ecorche, selected, onSelect, onAnchors, onSelection }) {
   const materials = useMemo(() => createMaterials(manifest.materials), [manifest]);
   const assets = useMemo(() => manifest.assets.filter((a) => a.scale === 'macro'), [manifest]);
   const preset = manifest.viewPresets?.ecorche;
@@ -93,16 +93,27 @@ export default function AnatomyModel({ manifest, layers, skinOpacity, ecorche, s
   useEffect(() => setSkinOpacity(materials, skinOpacity), [materials, skinOpacity]);
 
   // Vue écorché et surbrillance de la sélection (organe entier ou structure seule).
+  // Les meshes sélectionnés et leur boîte englobante partent vers l'aperçu 3D et le zoom.
   useEffect(() => {
     const hide = ecorche && preset ? new RegExp(preset.hide) : null;
-    loaded.forEach((scene) => scene.traverse((obj) => {
-      if (!obj.isMesh) return;
-      const u = obj.userData;
-      obj.visible = !(hide && hide.test(u.lhomme_id ?? ''));
-      const isSelected = selected && (u.organ === selected || u.lhomme_id === selected);
-      obj.material = (isSelected ? materials.highlight : materials.base)[u.materialId];
-    }));
-  }, [loaded, ecorche, preset, selected, materials]);
+    const meshes = [];
+    const box = new THREE.Box3();
+    loaded.forEach((scene) => {
+      scene.updateWorldMatrix(true, true);
+      scene.traverse((obj) => {
+        if (!obj.isMesh) return;
+        const u = obj.userData;
+        obj.visible = !(hide && hide.test(u.lhomme_id ?? ''));
+        const isSelected = selected && (u.organ === selected || u.lhomme_id === selected);
+        obj.material = (isSelected ? materials.highlight : materials.base)[u.materialId];
+        if (isSelected) {
+          meshes.push({ mesh: obj, material: materials.base[u.materialId] });
+          box.expandByObject(obj);
+        }
+      });
+    });
+    onSelection(meshes.length ? { id: selected, meshes, box } : null);
+  }, [loaded, ecorche, preset, selected, materials, onSelection]);
 
   useEffect(() => onAnchors(computeAnchors(loaded)), [loaded, onAnchors]);
 

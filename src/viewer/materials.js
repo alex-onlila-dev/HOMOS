@@ -2,8 +2,8 @@ import * as THREE from 'three';
 
 export const ACCENT = new THREE.Color('#0E7C9B');
 
-// Ordre de rendu des matériaux transparents : membranes, puis peau par-dessus.
-const RENDER_ORDER = { membrane: 5, skin: 10 };
+// Ordre de rendu des matériaux transparents : milieux de l'œil et membranes, puis peau par-dessus.
+const RENDER_ORDER = { eyeClear: 4, membrane: 5, skin: 10 };
 
 // Construit un matériau partagé par identifiant (bone, muscle, skin…) à partir de
 // manifest.materials, plus sa variante en surbrillance pour la sélection.

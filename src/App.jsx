@@ -8,6 +8,7 @@ import MesoScreen from './screens/MesoScreen';
 import MicroScreen from './screens/MicroScreen';
 import { useSimulation } from './hooks/useSimulation';
 import { useManifest } from './hooks/useManifest';
+import { tissueFor } from './data/tissues';
 
 const SCALES = ['macro', 'meso', 'micro'];
 const readHash = () => {
@@ -41,8 +42,19 @@ export default function App() {
   const closePathology = useCallback(() => setPathologyOpen(false), []);
   const closeSources = useCallback(() => setSourcesOpen(false), []);
 
-  const launchPathology = ({ pathology, target }) => {
-    sim.addEvent({ kind: 'warn', label: `${pathology.name} (${target.label.split(' · ')[0].toLowerCase()})` });
+  // Tissu sous la sélection Macro : la plongée et les pathologies gardent ce contexte.
+  const diveTissue = tissueFor(selected, manifest.structures.get(selected));
+  const activeTissue = sim.snapshot?.tissue?.id;
+
+  const dive = () => {
+    if (!diveTissue) return;
+    sim.setTissue(diveTissue);
+    setScale('meso');
+  };
+
+  // La pathologie est injectée dans le moteur du tissu ciblé ; l'événement vient du moteur.
+  const launchPathology = ({ pathology, target, durationMin, intensity }) => {
+    sim.inject({ type: pathology.id, intensity: intensity / 100, durationMin }, target.id);
     setPathologyOpen(false);
     setScale('meso');
   };
@@ -62,16 +74,24 @@ export default function App() {
           onEcorche={setEcorche}
           selected={selected}
           onSelect={setSelected}
-          onDive={() => setScale('meso')}
+          snapshot={sim.snapshot}
+          diveTissue={diveTissue}
+          onDive={dive}
           onPathology={() => setPathologyOpen(true)}
         />
       )}
-      {scale === 'meso' && <MesoScreen onOpenCell={() => setScale('micro')} onBack={() => setScale('macro')} />}
-      {scale === 'micro' && <MicroScreen onBack={() => setScale('meso')} onPathology={() => setPathologyOpen(true)} />}
+      {scale === 'meso' && <MesoScreen sim={sim} onOpenCell={() => setScale('micro')} onBack={() => setScale('macro')} />}
+      {scale === 'micro' && <MicroScreen sim={sim} onBack={() => setScale('meso')} onPathology={() => setPathologyOpen(true)} />}
 
-      {scale === 'macro' && <Timeline events={sim.events} />}
+      {scale === 'macro' && <Timeline events={sim.events} time={sim.time} />}
 
-      {pathologyOpen && <PathologyModal onClose={closePathology} onLaunch={launchPathology} />}
+      {pathologyOpen && (
+        <PathologyModal
+          defaultTarget={scale === 'macro' ? diveTissue ?? activeTissue : activeTissue}
+          onClose={closePathology}
+          onLaunch={launchPathology}
+        />
+      )}
       {sourcesOpen && <SourcesModal manifest={manifest.manifest} onClose={closeSources} />}
     </div>
   );

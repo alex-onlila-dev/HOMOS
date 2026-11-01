@@ -11,4 +11,5 @@ export const Plus = () => (<svg width="18" height="18" viewBox="0 0 24 24" {...b
 export const Minus = () => (<svg width="18" height="18" viewBox="0 0 24 24" {...base}><path d="M5 12h14" /></svg>);
 export const Reset = () => (<svg width="18" height="18" viewBox="0 0 24 24" {...base}><path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6" /></svg>);
 export const Arrow = () => (<svg width="16" height="16" viewBox="0 0 24 24" {...base} strokeWidth="2.2"><path d="M5 12h14M13 6l6 6-6 6" /></svg>);
+export const Move = () => (<svg width="18" height="18" viewBox="0 0 24 24" {...base}><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3" /></svg>);
 export const Close = () => (<svg width="18" height="18" viewBox="0 0 24 24" {...base} strokeWidth="2"><path d="M6 6l12 12M18 6L6 18" /></svg>);

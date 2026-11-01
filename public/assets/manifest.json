@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-01T10:31:00Z",
+  "generatedAt": "2026-11-01T13:24:51Z",
   "generator": "pipeline/blender/export_systems.py",
   "blender": "5.2.3 LTS",
   "units": "m",
@@ -26,6 +26,30 @@
       "color": "#F2EEE8",
       "roughness": 0.08,
       "coat": 0.8
+    },
+    "eyeClear": {
+      "color": "#EAF4F8",
+      "roughness": 0.03,
+      "transmission": 0.95,
+      "ior": 1.38,
+      "coat": 1,
+      "alpha": 0.2
+    },
+    "iris": {
+      "color": "#6B4E3D",
+      "roughness": 0.4,
+      "coat": 0.5
+    },
+    "retina": {
+      "color": "#D9826B",
+      "roughness": 0.45,
+      "subsurface": 0.3
+    },
+    "gland": {
+      "color": "#E3B7A0",
+      "roughness": 0.4,
+      "subsurface": 0.3,
+      "coat": 0.2
     },
     "tendon": {
       "color": "#E8DCC8",
@@ -4306,21 +4330,21 @@
           "level": 0,
           "ratio": 1.0,
           "path": "assets/macro/nervous/nervous_lod0.glb",
-          "bytes": 5468456,
+          "bytes": 5470124,
           "triangles": 2392781
         },
         {
           "level": 1,
           "ratio": 0.35,
           "path": "assets/macro/nervous/nervous_lod1.glb",
-          "bytes": 3889904,
+          "bytes": 3891572,
           "triangles": 843692
         },
         {
           "level": 2,
           "ratio": 0.1,
           "path": "assets/macro/nervous/nervous_lod2.glb",
-          "bytes": 1849816,
+          "bytes": 1851484,
           "triangles": 248515
         }
       ],
@@ -4393,13 +4417,13 @@
           "id": "ampulla_lacrimal_canaliculus_L",
           "name": "Ampulla of lacrimal canaliculus",
           "side": "L",
-          "material": "nerve"
+          "material": "gland"
         },
         {
           "id": "ampulla_lacrimal_canaliculus_R",
           "name": "Ampulla of lacrimal canaliculus",
           "side": "R",
-          "material": "nerve"
+          "material": "gland"
         },
         {
           "id": "amygdaloid_body_L",
@@ -4457,13 +4481,15 @@
           "id": "anterior_chamber_eyeball_L",
           "name": "Anterior chamber of eyeball",
           "side": "L",
-          "material": "eye"
+          "organ": "eye",
+          "material": "eyeClear"
         },
         {
           "id": "anterior_chamber_eyeball_R",
           "name": "Anterior chamber of eyeball",
           "side": "R",
-          "material": "eye"
+          "organ": "eye",
+          "material": "eyeClear"
         },
         {
           "id": "anterior_cochlear_nucleus_L",
@@ -4628,13 +4654,15 @@
           "id": "anterior_segment_eyeball_L",
           "name": "Anterior segment of eyeball",
           "side": "L",
-          "material": "eye"
+          "organ": "eye",
+          "material": "eyeClear"
         },
         {
           "id": "anterior_segment_eyeball_R",
           "name": "Anterior segment of eyeball",
           "side": "R",
-          "material": "eye"
+          "organ": "eye",
+          "material": "eyeClear"
         },
         {
           "id": "anterior_spinocerebellar_tract",
@@ -4987,13 +5015,15 @@
           "id": "cornea_L",
           "name": "Cornea",
           "side": "L",
-          "material": "eye"
+          "organ": "eye",
+          "material": "eyeClear"
         },
         {
           "id": "cornea_R",
           "name": "Cornea",
           "side": "R",
-          "material": "eye"
+          "organ": "eye",
+          "material": "eyeClear"
         },
         {
           "id": "corpus_callosum",
@@ -5608,49 +5638,51 @@
           "id": "iris_L",
           "name": "Iris",
           "side": "L",
-          "material": "eye"
+          "organ": "eye",
+          "material": "iris"
         },
         {
           "id": "iris_R",
           "name": "Iris",
           "side": "R",
-          "material": "eye"
+          "organ": "eye",
+          "material": "iris"
         },
         {
           "id": "lacrimal_canaliculus_L",
           "name": "Lacrimal canaliculus",
           "side": "L",
-          "material": "nerve"
+          "material": "gland"
         },
         {
           "id": "lacrimal_canaliculus_R",
           "name": "Lacrimal canaliculus",
           "side": "R",
-          "material": "nerve"
+          "material": "gland"
         },
         {
           "id": "lacrimal_gland_L",
           "name": "Lacrimal gland",
           "side": "L",
-          "material": "nerve"
+          "material": "gland"
         },
         {
           "id": "lacrimal_gland_R",
           "name": "Lacrimal gland",
           "side": "R",
-          "material": "nerve"
+          "material": "gland"
         },
         {
           "id": "lacrimal_sac_L",
           "name": "Lacrimal sac",
           "side": "L",
-          "material": "nerve"
+          "material": "gland"
         },
         {
           "id": "lacrimal_sac_R",
           "name": "Lacrimal sac",
           "side": "R",
-          "material": "nerve"
+          "material": "gland"
         },
         {
           "id": "lat_fis_ant_horizont_L",
@@ -5832,13 +5864,15 @@
           "id": "lens_L",
           "name": "Lens",
           "side": "L",
-          "material": "eye"
+          "organ": "eye",
+          "material": "eyeClear"
         },
         {
           "id": "lens_R",
           "name": "Lens",
           "side": "R",
-          "material": "eye"
+          "organ": "eye",
+          "material": "eyeClear"
         },
         {
           "id": "lentiform_nucleus_L",
@@ -6266,13 +6300,13 @@
           "id": "nasolacrimal_duct_L",
           "name": "Nasolacrimal duct",
           "side": "L",
-          "material": "nerve"
+          "material": "gland"
         },
         {
           "id": "nasolacrimal_duct_R",
           "name": "Nasolacrimal duct",
           "side": "R",
-          "material": "nerve"
+          "material": "gland"
         },
         {
           "id": "nerve_to_mylohyoid_muscle_L",
@@ -6973,13 +7007,15 @@
           "id": "posterior_segment_eyeball_L",
           "name": "Posterior segment of eyeball",
           "side": "L",
-          "material": "eye"
+          "organ": "eye",
+          "material": "eyeClear"
         },
         {
           "id": "posterior_segment_eyeball_R",
           "name": "Posterior segment of eyeball",
           "side": "R",
-          "material": "eye"
+          "organ": "eye",
+          "material": "eyeClear"
         },
         {
           "id": "posterior_spinocerebellar_tract",
@@ -7171,13 +7207,15 @@
           "id": "retina_L",
           "name": "Retina",
           "side": "L",
-          "material": "eye"
+          "organ": "eye",
+          "material": "retina"
         },
         {
           "id": "retina_R",
           "name": "Retina",
           "side": "R",
-          "material": "eye"
+          "organ": "eye",
+          "material": "retina"
         },
         {
           "id": "roots_brachial_plexus_L",
@@ -7224,12 +7262,14 @@
           "id": "sclera_L",
           "name": "Sclera",
           "side": "L",
+          "organ": "eye",
           "material": "eye"
         },
         {
           "id": "sclera_R",
           "name": "Sclera",
           "side": "R",
+          "organ": "eye",
           "material": "eye"
         },
         {
@@ -7960,13 +8000,15 @@
           "id": "vitreous_body_L",
           "name": "Vitreous body",
           "side": "L",
-          "material": "eye"
+          "organ": "eye",
+          "material": "eyeClear"
         },
         {
           "id": "vitreous_body_R",
           "name": "Vitreous body",
           "side": "R",
-          "material": "eye"
+          "organ": "eye",
+          "material": "eyeClear"
         },
         {
           "id": "white_matter_spinal_cord",
@@ -8005,13 +8047,15 @@
           "id": "zonular_fibres_L",
           "name": "Zonular fibres",
           "side": "L",
-          "material": "nerve"
+          "organ": "eye",
+          "material": "eyeClear"
         },
         {
           "id": "zonular_fibres_R",
           "name": "Zonular fibres",
           "side": "R",
-          "material": "nerve"
+          "organ": "eye",
+          "material": "eyeClear"
         }
       ]
     },
@@ -8054,21 +8098,21 @@
           "level": 0,
           "ratio": 1.0,
           "path": "assets/macro/skeleton/skeleton_lod0.glb",
-          "bytes": 3497916,
+          "bytes": 3498240,
           "triangles": 1058157
         },
         {
           "level": 1,
           "ratio": 0.35,
           "path": "assets/macro/skeleton/skeleton_lod1.glb",
-          "bytes": 2248472,
+          "bytes": 2248796,
           "triangles": 387696
         },
         {
           "level": 2,
           "ratio": 0.1,
           "path": "assets/macro/skeleton/skeleton_lod2.glb",
-          "bytes": 1306504,
+          "bytes": 1306828,
           "triangles": 130040
         }
       ],
@@ -9849,13 +9893,13 @@
           "id": "lacrimal_bone_L",
           "name": "Lacrimal bone",
           "side": "L",
-          "material": "bone"
+          "material": "gland"
         },
         {
           "id": "lacrimal_bone_R",
           "name": "Lacrimal bone",
           "side": "R",
-          "material": "bone"
+          "material": "gland"
         },
         {
           "id": "lateral_cuneiform_bone_L",

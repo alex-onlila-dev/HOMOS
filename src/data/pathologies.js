@@ -1,15 +1,17 @@
+import { MODELED, TISSUES } from '../sim/params';
+
 export const PATHOLOGIES = [
-  { id: 'ischemie', name: 'Ischémie', desc: 'Réduit l’apport en O₂', effect: 'baisse d’ATP, quiescence puis nécrose des cellules les plus éloignées des capillaires.' },
-  { id: 'tumeur', name: 'Mutation tumorale', desc: 'Désactive la limite de Hayflick', effect: 'prolifération incontrôlée d’une lignée, apparition d’une masse tumorale.' },
+  { id: 'ischemie', name: 'Ischémie', desc: 'Réduit la perfusion capillaire', effect: 'baisse de l’O₂ et de l’ATP, quiescence puis nécrose des cellules les plus éloignées des capillaires encore perfusés.' },
+  { id: 'tumeur', name: 'Mutation tumorale', desc: 'Lève la limite de Hayflick et l’inhibition de contact', effect: 'prolifération d’une lignée qui comprime le tissu sain, puis écrase les capillaires de la masse.' },
   { id: 'infection', name: 'Infection bactérienne', desc: 'Introduit des pathogènes', effect: 'arrivée des macrophages par chimiotaxie et phagocytose des bactéries.' },
-  { id: 'oxydatif', name: 'Stress oxydatif', desc: 'Augmente les radicaux libres', effect: 'dégradation des membranes et hausse du taux de mutations de l’ADN.' },
-];
+  { id: 'oxydatif', name: 'Stress oxydatif', desc: 'Augmente les radicaux libres', effect: 'surcoût énergétique des cellules et hausse du taux de mutations à chaque division.' },
+].map((p) => ({ ...p, available: MODELED[p.id] }));
 
-export const TARGETS = [
-  { id: 'liver', label: 'Foie · lobule hépatique' },
-  { id: 'heart', label: 'Cœur · myocarde' },
-  { id: 'lungs', label: 'Poumon · alvéoles' },
-  { id: 'skin', label: 'Peau · épiderme' },
-];
+// Cibles : chaque tissu modélisé par le moteur.
+export const TARGETS = Object.values(TISSUES).map((t) => ({ id: t.id, label: `${t.region.charAt(0).toUpperCase()}${t.region.slice(1)} · ${t.label.toLowerCase()}` }));
 
-export const DURATIONS = ['1 heure', '24 heures', '7 jours'];
+export const DURATIONS = [
+  { label: '1 heure', minutes: 60 },
+  { label: '24 heures', minutes: 24 * 60 },
+  { label: '7 jours', minutes: 7 * 24 * 60 },
+];

@@ -8,3 +8,6 @@ export const DRACO_PATH = '/draco/';
 export const MACRO_LODS = [2, 1];
 
 export const SIM_SPEEDS = [1, 10, 100];
+
+// Graine du moteur : même graine et mêmes injections aux mêmes instants simulés -> même résultat.
+export const SIM_SEED = 1;

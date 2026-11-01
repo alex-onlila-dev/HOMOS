@@ -1,3 +1,5 @@
+import { ORGAN_TISSUE } from './tissues';
+
 // Couches de la vue Macro. `id` correspond au champ `layer` des assets du manifest.
 export const LAYERS = [
   { id: 'skin', label: 'Peau', color: '#C9D6DF' },
@@ -21,6 +23,17 @@ export const ORGANS = {
     vitals: [
       { label: 'Activité', value: 'Normale' },
       { label: 'Débit sanguin', value: '750', unit: 'mL/min' },
+    ],
+    status: 'ok',
+  },
+  eye: {
+    name: 'Œil',
+    system: 'Organes des sens',
+    location: 'Orbite',
+    vitals: [
+      // Valeurs de référence de l'adulte (démonstration, non simulées).
+      { label: 'Pression intraoculaire', value: '15', unit: 'mmHg' },
+      { label: 'Puissance optique', value: '60', unit: 'δ' },
     ],
     status: 'ok',
   },
@@ -50,11 +63,10 @@ export const ORGANS = {
     system: 'Système digestif',
     location: 'Hypocondre droit',
     vitals: [
-      { label: 'Perfusion', value: 'Réduite' },
-      { label: 'Lobules en alerte', value: '1' },
+      { label: 'Perfusion', value: 'Normale' },
+      { label: 'Débit sanguin', value: '1,5', unit: 'L/min' },
     ],
-    status: 'alert',
-    alert: 'Stress oxydatif détecté dans un lobule.',
+    status: 'ok',
   },
   stomach: {
     name: 'Estomac',
@@ -71,6 +83,29 @@ export const ORGANS = {
     status: 'ok',
   },
 };
+
+// Fiche d'un organe complétée par le moteur quand son tissu est celui qui tourne
+// (`snapshot` = instantané du moteur). Sinon : valeurs de démonstration.
+export function liveOrgan(id, snapshot) {
+  const organ = ORGANS[id];
+  if (!organ || !snapshot || ORGAN_TISSUE[id] !== snapshot.tissue?.id) return organ;
+  const tissue = snapshot.stats;
+  const problems = [];
+  if (tissue.necrotic) problems.push(`${tissue.necrotic.toLocaleString('fr-FR')} cellules nécrosées`);
+  if (tissue.hypoxic) problems.push(`${tissue.hypoxic.toLocaleString('fr-FR')} en hypoxie`);
+  if (tissue.mutants) problems.push(`${tissue.mutants.toLocaleString('fr-FR')} cellules tumorales`);
+  return {
+    ...organ,
+    simulated: true,
+    vitals: [
+      { label: 'pO₂ tissulaire', value: tissue.meanO2.toFixed(0), unit: 'mmHg' },
+      { label: 'Cellules vivantes', value: tissue.alive.toLocaleString('fr-FR') },
+      { label: 'Nécrosées', value: tissue.necrotic.toLocaleString('fr-FR') },
+    ],
+    status: problems.length ? 'alert' : 'ok',
+    alert: problems.length ? `${snapshot.tissue.label} simulé : ${problems.join(', ')}.` : undefined,
+  };
+}
 
 // Comparaison sans accents ni casse (« coeur » trouve « Cœur »).
 export const fold = (s) => s.replace(/œ/gi, 'oe').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();

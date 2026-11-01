@@ -34,6 +34,20 @@ En vue Macro, l’appli lit `public/assets/manifest.json` et charge un `.glb` pa
 
 Si les modèles sont absents, aucune forme de remplacement n’est dessinée : l’appli affiche un message.
 
+## Moteur de simulation
+
+`src/sim/` contient un moteur multi-agents déterministe (graine), exécuté dans un Web Worker avec un pas fixe de 0,1 min, découplé de l'affichage. Vitesses : ×1, ×10, ×100.
+
+- **Diffusion-réaction** de l'O₂ et du glucose : ∂C/∂t = D∇²C − ΣJ + S_capillaires, résolue en implicite par gradient conjugué.
+- **Absorption** de Michaelis-Menten et bilan d'ATP : 2·J_glc + 28·min(J_glc, J_O₂/6) − entretien − croissance.
+- **Machine à états** : active, quiescente, nécrose après τ, lyse, mitose, limite de Hayflick, mutations.
+- **Pathologies** : ischémie, mutation tumorale, stress oxydatif. L'infection arrive à l'étape 6.
+- **Paramètres sourcés** dans `src/sim/params.js` (PhysiCell et littérature, ou « estimation calibrée »).
+
+```bash
+npm test             # tests Vitest du moteur (~40 s)
+```
+
 ## Structure
 
 ```
@@ -41,7 +55,8 @@ pipeline/             Blender -> .glb + manifest.json (config, tests, rendu de c
 scripts/              lancement du pipeline, vérification du manifest, copie Draco
 src/
   App.jsx             état global (échelle, couches, sélection, simulation, manifest)
-  hooks/              useSimulation (horloge), useManifest (assets réels)
+  sim/                moteur : paramètres, diffusion, agents, Worker, tests
+  hooks/              useSimulation (Worker du moteur), useManifest (assets réels)
   data/               organes, pathologies, valeurs de démo, config
   viewer/             scène 3D : AnatomyModel (systèmes réels), BodyViewer, matériaux
   components/         barre du haut, panneaux, chronologie, fenêtres modales
@@ -51,5 +66,5 @@ src/
 
 ## À brancher ensuite
 
-- Méso et Micro : remplacer les illustrations SVG par des tissus et des cellules réels en 3D (étapes 4 et 5).
-- Moteur de simulation : remplacer `src/data/demo.js` et les compteurs « — » de l’écran Méso (étape 3).
+- Méso réel (étape 4) : tissu hépatique 3D instancié, piloté par le moteur (remplace la carte de données 2D).
+- Micro réel (étape 5) : cellule Allen et molécules PDB (remplace l’illustration SVG).

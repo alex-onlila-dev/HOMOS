@@ -2,11 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { DURATIONS, PATHOLOGIES, TARGETS } from '../data/pathologies';
 import { Close } from './Icons';
 
-export default function PathologyModal({ onClose, onLaunch }) {
+export default function PathologyModal({ defaultTarget, onClose, onLaunch }) {
   const [picked, setPicked] = useState('ischemie');
-  const [target, setTarget] = useState('liver');
-  const [duration, setDuration] = useState(DURATIONS[0]);
-  const [intensity, setIntensity] = useState(60);
+  const [target, setTarget] = useState(defaultTarget ?? 'liver');
+  const [duration, setDuration] = useState(DURATIONS[1].minutes);
+  const [intensity, setIntensity] = useState(95);
   const dialogRef = useRef(null);
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
@@ -23,7 +23,7 @@ export default function PathologyModal({ onClose, onLaunch }) {
 
   const launch = () => {
     const t = TARGETS.find((x) => x.id === target);
-    onLaunch({ pathology: current, target: t, duration, intensity });
+    onLaunch({ pathology: current, target: t, durationMin: duration, intensity });
   };
 
   return (
@@ -42,8 +42,8 @@ export default function PathologyModal({ onClose, onLaunch }) {
             <legend className="section-title" style={{ marginBottom: 10, padding: 0 }}>Type</legend>
             <div className="choice-grid">
               {PATHOLOGIES.map((p) => (
-                <button key={p.id} type="button" className="choice" aria-pressed={picked === p.id} onClick={() => setPicked(p.id)}>
-                  <strong>{p.name}</strong><span>{p.desc}</span>
+                <button key={p.id} type="button" className="choice" aria-pressed={picked === p.id} disabled={!p.available} onClick={() => setPicked(p.id)}>
+                  <strong>{p.name}{!p.available && <span className="badge" style={{ marginLeft: 8 }}>Bientôt</span>}</strong><span>{p.desc}</span>
                 </button>
               ))}
             </div>
@@ -58,8 +58,8 @@ export default function PathologyModal({ onClose, onLaunch }) {
             </div>
             <div className="field">
               <label htmlFor="duree" className="section-title" style={{ margin: 0 }}>Durée simulée</label>
-              <select id="duree" value={duration} onChange={(e) => setDuration(e.target.value)}>
-                {DURATIONS.map((d) => <option key={d}>{d}</option>)}
+              <select id="duree" value={duration} disabled={picked === 'tumeur'} onChange={(e) => setDuration(Number(e.target.value))}>
+                {DURATIONS.map((d) => <option key={d.minutes} value={d.minutes}>{d.label}</option>)}
               </select>
             </div>
           </div>
@@ -72,7 +72,7 @@ export default function PathologyModal({ onClose, onLaunch }) {
             <input id="intensite" type="range" min="0" max="100" value={intensity} onChange={(e) => setIntensity(Number(e.target.value))} style={{ accentColor: 'var(--warn-dot)' }} />
           </div>
 
-          <div className="effect"><strong>Effet prévu :</strong> {current.effect}</div>
+          <div className="effect"><strong>Effet attendu :</strong> {current.effect} L’issue n’est pas scriptée : elle émerge des règles cellulaires (une ischémie faible peut être compensée).</div>
         </div>
 
         <div className="modal__foot">
