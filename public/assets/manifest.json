@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-01T13:24:51Z",
+  "generatedAt": "2026-11-01T15:32:01Z",
   "generator": "pipeline/blender/export_systems.py",
   "blender": "5.2.3 LTS",
   "units": "m",
@@ -138,7 +138,6145 @@
       "hide": "^((abdominal_part|clavicular_head|sternocostal_head)_pectoralis_major_muscle|pectoralis_minor_muscle|(external|internal|innermost)_intercostal_muscles|(external|internal)_abdominal_oblique_muscle|(rectus|transversus)_abdominis_muscle|transversus_thoracis_muscle|pyramidalis_muscle|serratus_anterior_muscle|subclavius_muscle|linea_alba|[a-z_]*_fascia|fascia_lata|pleura|greater_omentum|lesser_omentum)(_[LR])?$"
     }
   },
+  "bodies": {},
   "assets": [
+    {
+      "id": "macro-female.muscles",
+      "scale": "macro",
+      "body": "female",
+      "kind": "system",
+      "system": "muscles",
+      "layer": "muscles",
+      "label": "Muscles (bassin, membres inférieurs, œil)",
+      "source": "hra-female",
+      "author": "Kristen Browne, Heidi Schlehlein (HuBMAP, NIH)",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://humanatlas.io/3d-reference-library",
+      "attribution": "Corps féminin : Kristen Browne, Heidi Schlehlein. 2023. 3D Reference Organ Set for Female, v1.5. HuBMAP Human Reference Atlas, https://doi.org/10.48539/HBM352.BTSQ.586, CC BY 4.0. Segmenté à partir de la Visible Human Female (National Library of Medicine). Modifié pour l'Homme (décimation, renommage, matériaux).",
+      "credits": [
+        {
+          "name": "Visible Human Female — musculosquelette des membres inférieurs",
+          "author": "Thor E. Andreassen, Donald R. Hume, Landon D. Hamilton, Karen E. Walker, Sean E. Higinbotham, Kevin B. Shelburne (Center for Orthopaedic Biomechanics, University of Denver)",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "url": "https://doi.org/10.56902/COB.vh.2022.1",
+          "attribution": "Muscles du bassin et des membres inférieurs : Andreassen T. E. et al., « Three-dimensional lower extremity musculoskeletal geometry of the Visible Human Female and Male », Scientific Data 10, 34 (2023), https://doi.org/10.1038/s41597-022-01905-2 ; données https://doi.org/10.56902/COB.vh.2022.1, CC BY 4.0. Segmentés à partir des coupes de la Visible Human Female (NLM). Modifiés pour l'Homme (recalage os par os sur l'atlas, décimation, matériaux).",
+          "source": "du-vh-female"
+        }
+      ],
+      "compression": "draco",
+      "transform": {
+        "scale": 1.0,
+        "position": [
+          0.005841,
+          0.794761,
+          0.057976
+        ]
+      },
+      "bounds": {
+        "min": [
+          -0.1944,
+          0.07,
+          -0.1243
+        ],
+        "max": [
+          0.1804,
+          1.5737,
+          0.0861
+        ]
+      },
+      "lods": [
+        {
+          "level": 0,
+          "ratio": 1.0,
+          "path": "assets/macro-female/muscles/muscles_lod0.glb",
+          "bytes": 19542640,
+          "triangles": 1414758
+        },
+        {
+          "level": 1,
+          "ratio": 0.35,
+          "path": "assets/macro-female/muscles/muscles_lod1.glb",
+          "bytes": 7370072,
+          "triangles": 495072
+        },
+        {
+          "level": 2,
+          "ratio": 0.1,
+          "path": "assets/macro-female/muscles/muscles_lod2.glb",
+          "bytes": 2291668,
+          "triangles": 141388
+        }
+      ],
+      "structures": [
+        {
+          "id": "adductor_brevis_L",
+          "name": "Adductor Brevis",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "adductor_longus_L",
+          "name": "Adductor Longus",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "adductor_magnus_L",
+          "name": "Adductor Magnus",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "biceps_femoris_long_L",
+          "name": "Biceps Femoris Long",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "biceps_femoris_short_L",
+          "name": "Biceps Femoris Short",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "extensor_digitorum_longus_L",
+          "name": "Extensor Digitorum Longus",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "extensor_hallucis_longus_L",
+          "name": "Extensor Hallucis Longus",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "flexor_digitorum_longus_L",
+          "name": "Flexor Digitorum Longus",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "flexor_hallucis_longus_L",
+          "name": "Flexor Hallucis Longus",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "gastrocnemius_lateral_L",
+          "name": "Gastrocnemius Lateral",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "gastrocnemius_medial_L",
+          "name": "Gastrocnemius Medial",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "gluteus_maximus_L",
+          "name": "Gluteus Maximus",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "gluteus_medius_L",
+          "name": "Gluteus Medius",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "gluteus_minimus_L",
+          "name": "Gluteus Minimus",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "gracilis_L",
+          "name": "Gracilis",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "illiacus_L",
+          "name": "Illiacus",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "inferior_gemellus_L",
+          "name": "Inferior Gemellus",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "obturator_externus_L",
+          "name": "Obturator Externus",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "obturator_internus_L",
+          "name": "Obturator Internus",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "pectineus_L",
+          "name": "Pectineus",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "peroneus_longus_L",
+          "name": "Peroneus Longus",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "piriformis_L",
+          "name": "Piriformis",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "plantaris_L",
+          "name": "Plantaris",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "popliteus_L",
+          "name": "Popliteus",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "psoas_major_L",
+          "name": "Psoas Major",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "quadratus_femoris_L",
+          "name": "Quadratus Femoris",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "rectus_femoris_L",
+          "name": "Rectus Femoris",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "sartorius_L",
+          "name": "Sartorius",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "semimembranosus_L",
+          "name": "Semimembranosus",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "semitendinosus_L",
+          "name": "Semitendinosus",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "soleus_L",
+          "name": "Soleus",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "superior_gemellus_L",
+          "name": "Superior Gemellus",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "tensor_fasciae_latae_L",
+          "name": "Tensor Fasciae Latae",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "tibialis_anterior_L",
+          "name": "Tibialis Anterior",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "tibialis_posterior_L",
+          "name": "Tibialis Posterior",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "vastus_intermedius_L",
+          "name": "Vastus Intermedius",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "vastus_lateralis_L",
+          "name": "Vastus Lateralis",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "vastus_medialis_L",
+          "name": "Vastus Medialis",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "adductor_brevis_R",
+          "name": "Adductor Brevis",
+          "side": "R",
+          "material": "muscle"
+        },
+        {
+          "id": "adductor_longus_R",
+          "name": "Adductor Longus",
+          "side": "R",
+          "material": "muscle"
+        },
+        {
+          "id": "adductor_magnus_R",
+          "name": "Adductor Magnus",
+          "side": "R",
+          "material": "muscle"
+        },
+        {
+          "id": "biceps_femoris_long_head_R",
+          "name": "Biceps Femoris Long Head",
+          "side": "R",
+          "material": "muscle"
+        },
+        {
+          "id": "biceps_femoris_short_head_R",
+          "name": "Biceps Femoris Short Head",
+          "side": "R",
+          "material": "muscle"
+        },
+        {
+          "id": "extensor_digitorum_longus_R",
+          "name": "Extensor Digitorum Longus",
+          "side": "R",
+          "material": "muscle"
+        },
+        {
+          "id": "extensor_hallucis_longus_R",
+          "name": "Extensor Hallucis Longus",
+          "side": "R",
+          "material": "muscle"
+        },
+        {
+          "id": "flexor_digitorum_longus_R",
+          "name": "Flexor Digitorum Longus",
+          "side": "R",
+          "material": "muscle"
+        },
+        {
+          "id": "flexor_hallucis_longus_R",
+          "name": "Flexor Hallucis Longus",
+          "side": "R",
+          "material": "muscle"
+        },
+        {
+          "id": "gastrocnemius_lateral_R",
+          "name": "Gastrocnemius Lateral",
+          "side": "R",
+          "material": "muscle"
+        },
+        {
+          "id": "gastrocnemius_medial_R",
+          "name": "Gastrocnemius Medial",
+          "side": "R",
+          "material": "muscle"
+        },
+        {
+          "id": "gluteus_maximus_R",
+          "name": "Gluteus Maximus",
+          "side": "R",
+          "material": "muscle"
+        },
+        {
+          "id": "gluteus_medius_R",
+          "name": "Gluteus Medius",
+          "side": "R",
+          "material": "muscle"
+        },
+        {
+          "id": "gluteus_minimus_R",
+          "name": "Gluteus Minimus",
+          "side": "R",
+          "material": "muscle"
+        },
+        {
+          "id": "gracilis_R",
+          "name": "Gracilis",
+          "side": "R",
+          "material": "muscle"
+        },
+        {
+          "id": "illiacus_R",
+          "name": "Illiacus",
+          "side": "R",
+          "material": "muscle"
+        },
+        {
+          "id": "inferior_gemellus_R",
+          "name": "Inferior Gemellus",
+          "side": "R",
+          "material": "muscle"
+        },
+        {
+          "id": "obturator_externus_R",
+          "name": "Obturator Externus",
+          "side": "R",
+          "material": "muscle"
+        },
+        {
+          "id": "obturator_internus_R",
+          "name": "Obturator Internus",
+          "side": "R",
+          "material": "muscle"
+        },
+        {
+          "id": "pectineus_R",
+          "name": "Pectineus",
+          "side": "R",
+          "material": "muscle"
+        },
+        {
+          "id": "peroneus_longus_R",
+          "name": "Peroneus Longus",
+          "side": "R",
+          "material": "muscle"
+        },
+        {
+          "id": "piriformis_R",
+          "name": "Piriformis",
+          "side": "R",
+          "material": "muscle"
+        },
+        {
+          "id": "plantaris_R",
+          "name": "Plantaris",
+          "side": "R",
+          "material": "muscle"
+        },
+        {
+          "id": "popliteus_R",
+          "name": "Popliteus",
+          "side": "R",
+          "material": "muscle"
+        },
+        {
+          "id": "psoas_major_R",
+          "name": "Psoas Major",
+          "side": "R",
+          "material": "muscle"
+        },
+        {
+          "id": "quadratis_femoris_R",
+          "name": "Quadratis Femoris",
+          "side": "R",
+          "material": "muscle"
+        },
+        {
+          "id": "rectus_femoris_R",
+          "name": "Rectus Femoris",
+          "side": "R",
+          "material": "muscle"
+        },
+        {
+          "id": "sartorius_R",
+          "name": "Sartorius",
+          "side": "R",
+          "material": "muscle"
+        },
+        {
+          "id": "semimembranosus_R",
+          "name": "Semimembranosus",
+          "side": "R",
+          "material": "muscle"
+        },
+        {
+          "id": "semitendonosus_R",
+          "name": "Semitendonosus",
+          "side": "R",
+          "material": "tendon"
+        },
+        {
+          "id": "soleus_R",
+          "name": "Soleus",
+          "side": "R",
+          "material": "muscle"
+        },
+        {
+          "id": "superior_gemellus_R",
+          "name": "Superior Gemellus",
+          "side": "R",
+          "material": "muscle"
+        },
+        {
+          "id": "tensor_fasciae_latae_R",
+          "name": "Tensor Fasciae Latae",
+          "side": "R",
+          "material": "muscle"
+        },
+        {
+          "id": "tibialis_anterior_R",
+          "name": "Tibialis Anterior",
+          "side": "R",
+          "material": "muscle"
+        },
+        {
+          "id": "tibialis_posterior_R",
+          "name": "Tibialis Posterior",
+          "side": "R",
+          "material": "muscle"
+        },
+        {
+          "id": "vastus_intermedius_R",
+          "name": "Vastus Intermedius",
+          "side": "R",
+          "material": "muscle"
+        },
+        {
+          "id": "vastus_lateralis_R",
+          "name": "Vastus Lateralis",
+          "side": "R",
+          "material": "muscle"
+        },
+        {
+          "id": "vastus_medialis_R",
+          "name": "Vastus Medialis",
+          "side": "R",
+          "material": "muscle"
+        },
+        {
+          "id": "inferior_oblique_extraocular_muscle_L",
+          "name": "Inferior oblique extraocular muscle",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "inferior_oblique_extraocular_muscle_R",
+          "name": "Inferior oblique extraocular muscle",
+          "side": "R",
+          "material": "muscle"
+        },
+        {
+          "id": "inferior_rectus_extraocular_muscle_L",
+          "name": "Inferior rectus extraocular muscle",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "inferior_rectus_extraocular_muscle_R",
+          "name": "Inferior rectus extraocular muscle",
+          "side": "R",
+          "material": "muscle"
+        },
+        {
+          "id": "lateral_rectus_extraocular_muscle_L",
+          "name": "Lateral rectus extraocular muscle",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "lateral_rectus_extraocular_muscle_R",
+          "name": "Lateral rectus extraocular muscle",
+          "side": "R",
+          "material": "muscle"
+        },
+        {
+          "id": "medial_rectus_extraocular_muscle_L",
+          "name": "Medial rectus extraocular muscle",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "medial_rectus_extraocular_muscle_R",
+          "name": "Medial rectus extraocular muscle",
+          "side": "R",
+          "material": "muscle"
+        },
+        {
+          "id": "rectus_femoris_L_2",
+          "name": "Rectus femoris",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "rectus_femoris_R_2",
+          "name": "Rectus femoris",
+          "side": "R",
+          "material": "muscle"
+        },
+        {
+          "id": "superior_oblique_extraocular_muscle_L",
+          "name": "Superior oblique extraocular muscle",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "superior_oblique_extraocular_muscle_R",
+          "name": "Superior oblique extraocular muscle",
+          "side": "R",
+          "material": "muscle"
+        },
+        {
+          "id": "superior_rectus_extraocular_muscle_L",
+          "name": "Superior rectus extraocular muscle",
+          "side": "L",
+          "material": "muscle"
+        },
+        {
+          "id": "superior_rectus_extraocular_muscle_R",
+          "name": "Superior rectus extraocular muscle",
+          "side": "R",
+          "material": "muscle"
+        },
+        {
+          "id": "tendon_quadriceps_femoris_L",
+          "name": "Tendon of quadriceps femoris",
+          "side": "L",
+          "material": "tendon"
+        },
+        {
+          "id": "tendon_quadriceps_femoris_R",
+          "name": "Tendon of quadriceps femoris",
+          "side": "R",
+          "material": "tendon"
+        }
+      ]
+    },
+    {
+      "id": "macro-female.nervous",
+      "scale": "macro",
+      "body": "female",
+      "kind": "system",
+      "system": "nervous",
+      "layer": "nerves",
+      "label": "Système nerveux",
+      "source": "hra-female",
+      "author": "Kristen Browne, Heidi Schlehlein (HuBMAP, NIH)",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://humanatlas.io/3d-reference-library",
+      "attribution": "Corps féminin : Kristen Browne, Heidi Schlehlein. 2023. 3D Reference Organ Set for Female, v1.5. HuBMAP Human Reference Atlas, https://doi.org/10.48539/HBM352.BTSQ.586, CC BY 4.0. Segmenté à partir de la Visible Human Female (National Library of Medicine). Modifié pour l'Homme (décimation, renommage, matériaux).",
+      "credits": [],
+      "compression": "draco",
+      "transform": {
+        "scale": 1.0,
+        "position": [
+          0.005841,
+          0.794761,
+          0.057976
+        ]
+      },
+      "bounds": {
+        "min": [
+          -0.0688,
+          1.0967,
+          -0.0901
+        ],
+        "max": [
+          0.0675,
+          1.6519,
+          0.0912
+        ]
+      },
+      "lods": [
+        {
+          "level": 0,
+          "ratio": 1.0,
+          "path": "assets/macro-female/nervous/nervous_lod0.glb",
+          "bytes": 5926964,
+          "triangles": 1688463
+        },
+        {
+          "level": 1,
+          "ratio": 0.35,
+          "path": "assets/macro-female/nervous/nervous_lod1.glb",
+          "bytes": 2819792,
+          "triangles": 599266
+        },
+        {
+          "level": 2,
+          "ratio": 0.1,
+          "path": "assets/macro-female/nervous/nervous_lod2.glb",
+          "bytes": 1331288,
+          "triangles": 190524
+        }
+      ],
+      "structures": [
+        {
+          "id": "amygdalohippocampal_area_L",
+          "name": "Amygdalohippocampal area",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "amygdalohippocampal_area_R",
+          "name": "Amygdalohippocampal area",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "amygdaloid_complex_L",
+          "name": "Amygdaloid complex",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "amygdaloid_complex_R",
+          "name": "Amygdaloid complex",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "angular_gyrus_L",
+          "name": "Angular gyrus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "angular_gyrus_R",
+          "name": "Angular gyrus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "anterior_amygdaloid_area_L",
+          "name": "Anterior amygdaloid area",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "anterior_amygdaloid_area_R",
+          "name": "Anterior amygdaloid area",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "anterior_commissure_L",
+          "name": "Anterior commissure",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "anterior_commissure_R",
+          "name": "Anterior commissure",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "anterior_cortical_nucleus_L",
+          "name": "Anterior cortical nucleus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "anterior_cortical_nucleus_R",
+          "name": "Anterior cortical nucleus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "anterior_horn_lateral_ventricle_L",
+          "name": "Anterior horn of lateral ventricle",
+          "side": "L",
+          "organ": "brain",
+          "material": "heart"
+        },
+        {
+          "id": "anterior_horn_lateral_ventricle_R",
+          "name": "Anterior horn of lateral ventricle",
+          "side": "R",
+          "organ": "brain",
+          "material": "heart"
+        },
+        {
+          "id": "anterior_intermediate_orbital_gyrus_L",
+          "name": "Anterior intermediate orbital gyrus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "anterior_intermediate_orbital_gyrus_R",
+          "name": "Anterior intermediate orbital gyrus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "anterior_nuclear_complex_thalamus_L",
+          "name": "Anterior nuclear complex of thalamus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "anterior_nuclear_complex_thalamus_R",
+          "name": "Anterior nuclear complex of thalamus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "anterior_olfactory_nucleus_L",
+          "name": "Anterior olfactory nucleus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "anterior_olfactory_nucleus_R",
+          "name": "Anterior olfactory nucleus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "anterior_parahippocampal_gyrus_L",
+          "name": "Anterior parahippocampal gyrus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "anterior_parahippocampal_gyrus_R",
+          "name": "Anterior parahippocampal gyrus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "atrium_lateral_ventricle_L",
+          "name": "Atrium of lateral ventricle",
+          "side": "L",
+          "organ": "brain",
+          "material": "heart"
+        },
+        {
+          "id": "atrium_lateral_ventricle_R",
+          "name": "Atrium of lateral ventricle",
+          "side": "R",
+          "organ": "brain",
+          "material": "heart"
+        },
+        {
+          "id": "basal_forebrain_L",
+          "name": "Basal forebrain",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "basal_forebrain_R",
+          "name": "Basal forebrain",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "basilar_part_pons_L",
+          "name": "Basilar part of pons",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "basilar_part_pons_R",
+          "name": "Basilar part of pons",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "basolateral_nucleus_basal_nucleus_L",
+          "name": "Basolateral nucleus basal nucleus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "basolateral_nucleus_basal_nucleus_R",
+          "name": "Basolateral nucleus basal nucleus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "basomedial_nucleus_accessory_basal_nucleus_L",
+          "name": "Basomedial nucleus accessory basal nucleus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "basomedial_nucleus_accessory_basal_nucleus_R",
+          "name": "Basomedial nucleus accessory basal nucleus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "bed_nucleus_stria_terminalis_L",
+          "name": "Bed nucleus of stria terminalis",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "bed_nucleus_stria_terminalis_R",
+          "name": "Bed nucleus of stria terminalis",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "body_caudate_L",
+          "name": "Body of caudate",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "body_caudate_R",
+          "name": "Body of caudate",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "body_hippocampus_L",
+          "name": "Body of hippocampus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "body_hippocampus_R",
+          "name": "Body of hippocampus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "body_lateral_ventricle_L",
+          "name": "Body of lateral ventricle",
+          "side": "L",
+          "organ": "brain",
+          "material": "heart"
+        },
+        {
+          "id": "body_lateral_ventricle_R",
+          "name": "Body of lateral ventricle",
+          "side": "R",
+          "organ": "brain",
+          "material": "heart"
+        },
+        {
+          "id": "central_canal_medulla_oblongata_L",
+          "name": "Central canal of medulla oblongata",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "central_canal_medulla_oblongata_R",
+          "name": "Central canal of medulla oblongata",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "central_nuclear_group_L",
+          "name": "Central nuclear group",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "central_nuclear_group_R",
+          "name": "Central nuclear group",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "centromedian_nucleus_thalamus_L",
+          "name": "Centromedian nucleus of thalamus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "centromedian_nucleus_thalamus_R",
+          "name": "Centromedian nucleus of thalamus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "cerebellar_deep_nuclei_L",
+          "name": "Cerebellar deep nuclei",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "cerebellar_deep_nuclei_R",
+          "name": "Cerebellar deep nuclei",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "cerebellar_vermis_L",
+          "name": "Cerebellar vermis",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "cerebellar_vermis_R",
+          "name": "Cerebellar vermis",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "cerebral_aqueduct_L",
+          "name": "Cerebral aqueduct",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "cerebral_aqueduct_R",
+          "name": "Cerebral aqueduct",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "cerebral_peduncle_crus_cerebri_L",
+          "name": "Cerebral peduncle crus cerebri",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "cerebral_peduncle_crus_cerebri_R",
+          "name": "Cerebral peduncle crus cerebri",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "cingulate_gyrus_caudal_posterior_part_L",
+          "name": "Cingulate gyrus caudal posterior part",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "cingulate_gyrus_caudal_posterior_part_R",
+          "name": "Cingulate gyrus caudal posterior part",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "cingulate_gyrus_rostral_anterior_part_L",
+          "name": "Cingulate gyrus rostral anterior part",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "cingulate_gyrus_rostral_anterior_part_R",
+          "name": "Cingulate gyrus rostral anterior part",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "claustrum_L",
+          "name": "Claustrum",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "claustrum_R",
+          "name": "Claustrum",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "corpus_callosum_L",
+          "name": "Corpus callosum",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "corpus_callosum_R",
+          "name": "Corpus callosum",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "cuneus_L",
+          "name": "Cuneus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "cuneus_R",
+          "name": "Cuneus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "dorsal_lateral_geniculate_nucleus_L",
+          "name": "Dorsal lateral geniculate nucleus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "dorsal_lateral_geniculate_nucleus_R",
+          "name": "Dorsal lateral geniculate nucleus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "external_segment_globus_pallidus_L",
+          "name": "External segment of globus pallidus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "external_segment_globus_pallidus_R",
+          "name": "External segment of globus pallidus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "fornix_L",
+          "name": "Fornix",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "fornix_R",
+          "name": "Fornix",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "fourth_ventricle_L",
+          "name": "Fourth ventricle",
+          "side": "L",
+          "organ": "brain",
+          "material": "heart"
+        },
+        {
+          "id": "fourth_ventricle_R",
+          "name": "Fourth ventricle",
+          "side": "R",
+          "organ": "brain",
+          "material": "heart"
+        },
+        {
+          "id": "frontal_agranular_insular_cortex_area_fl_L",
+          "name": "Frontal agranular insular cortex area Fl",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "frontal_agranular_insular_cortex_area_fl_R",
+          "name": "Frontal agranular insular cortex area Fl",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "frontal_operculum_L",
+          "name": "Frontal operculum",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "frontal_operculum_R",
+          "name": "Frontal operculum",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "frontal_pole_L",
+          "name": "Frontal pole",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "frontal_pole_R",
+          "name": "Frontal pole",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "frontomarginal_gyrus_L",
+          "name": "Frontomarginal gyrus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "frontomarginal_gyrus_R",
+          "name": "Frontomarginal gyrus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "gyrus_ambiens_L",
+          "name": "Gyrus ambiens",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "gyrus_ambiens_R",
+          "name": "Gyrus ambiens",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "gyrus_rectus_straight_gyrus_L",
+          "name": "Gyrus rectus straight gyrus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "gyrus_rectus_straight_gyrus_R",
+          "name": "Gyrus rectus straight gyrus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "habenular_nuclei_L",
+          "name": "Habenular nuclei",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "habenular_nuclei_R",
+          "name": "Habenular nuclei",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "head_caudate_L",
+          "name": "Head of caudate",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "head_caudate_R",
+          "name": "Head of caudate",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "head_hippocampus_L",
+          "name": "Head of hippocampus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "head_hippocampus_R",
+          "name": "Head of hippocampus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "hypothalamus_L",
+          "name": "Hypothalamus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "hypothalamus_R",
+          "name": "Hypothalamus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "inferior_cerebellar_peduncle_L",
+          "name": "Inferior cerebellar peduncle",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "inferior_cerebellar_peduncle_R",
+          "name": "Inferior cerebellar peduncle",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "inferior_colliculus_L",
+          "name": "Inferior colliculus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "inferior_colliculus_R",
+          "name": "Inferior colliculus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "inferior_frontal_gyrus_opercular_part_L",
+          "name": "Inferior frontal gyrus opercular part",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "inferior_frontal_gyrus_opercular_part_R",
+          "name": "Inferior frontal gyrus opercular part",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "inferior_frontal_gyrus_triangular_part_L",
+          "name": "Inferior frontal gyrus triangular part",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "inferior_frontal_gyrus_triangular_part_R",
+          "name": "Inferior frontal gyrus triangular part",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "inferior_horn_lateral_ventricle_L",
+          "name": "Inferior horn of lateral ventricle",
+          "side": "L",
+          "organ": "brain",
+          "material": "heart"
+        },
+        {
+          "id": "inferior_horn_lateral_ventricle_R",
+          "name": "Inferior horn of lateral ventricle",
+          "side": "R",
+          "organ": "brain",
+          "material": "heart"
+        },
+        {
+          "id": "inferior_occipital_gyrus_L",
+          "name": "Inferior occipital gyrus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "inferior_occipital_gyrus_R",
+          "name": "Inferior occipital gyrus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "inferior_olive_L",
+          "name": "Inferior olive",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "inferior_olive_R",
+          "name": "Inferior olive",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "inferior_temporal_gyrus_L",
+          "name": "Inferior temporal gyrus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "inferior_temporal_gyrus_R",
+          "name": "Inferior temporal gyrus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "ingulo_parahippocampal_isthmus_L",
+          "name": "Ingulo parahippocampal isthmus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "ingulo_parahippocampal_isthmus_R",
+          "name": "Ingulo parahippocampal isthmus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "internal_segment_globus_pallidus_L",
+          "name": "Internal segment of globus pallidus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "internal_segment_globus_pallidus_R",
+          "name": "Internal segment of globus pallidus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "lateral_dorsal_nucleus_thalamus_L",
+          "name": "Lateral dorsal nucleus of thalamus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "lateral_dorsal_nucleus_thalamus_R",
+          "name": "Lateral dorsal nucleus of thalamus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "lateral_hemisphere_cerebellum_L",
+          "name": "Lateral hemisphere of cerebellum",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "lateral_hemisphere_cerebellum_R",
+          "name": "Lateral hemisphere of cerebellum",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "lateral_nucleus_L",
+          "name": "Lateral nucleus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "lateral_nucleus_R",
+          "name": "Lateral nucleus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "lateral_occipitotemporal_fusiform_gyrus_occipital_part_L",
+          "name": "Lateral occipitotemporal fusiform gyrus occipital part",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "lateral_occipitotemporal_fusiform_gyrus_occipital_part_R",
+          "name": "Lateral occipitotemporal fusiform gyrus occipital part",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "lateral_olfactory_gyrus_L",
+          "name": "Lateral olfactory gyrus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "lateral_olfactory_gyrus_R",
+          "name": "Lateral olfactory gyrus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "lateral_orbital_gyrus_L",
+          "name": "Lateral orbital gyrus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "lateral_orbital_gyrus_R",
+          "name": "Lateral orbital gyrus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "lateral_posterior_nucleus_thalamus_L",
+          "name": "Lateral posterior nucleus of thalamus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "lateral_posterior_nucleus_thalamus_R",
+          "name": "Lateral posterior nucleus of thalamus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "limen_insula_L",
+          "name": "Limen insula",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "limen_insula_R",
+          "name": "Limen insula",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "lingual_gyrus_medial_occipitotemporal_gyrus_L",
+          "name": "Lingual gyrus medial occipitotemporal gyrus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "lingual_gyrus_medial_occipitotemporal_gyrus_R",
+          "name": "Lingual gyrus medial occipitotemporal gyrus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "long_insular_gyri_L",
+          "name": "Long insular gyri",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "long_insular_gyri_R",
+          "name": "Long insular gyri",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "mammillary_region_hth_L",
+          "name": "Mammillary region of HTH",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "mammillary_region_hth_R",
+          "name": "Mammillary region of HTH",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "mammillothalamic_tract_L",
+          "name": "Mammillothalamic tract",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "mammillothalamic_tract_R",
+          "name": "Mammillothalamic tract",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "medial_geniculate_nuclei_L",
+          "name": "Medial geniculate nuclei",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "medial_geniculate_nuclei_R",
+          "name": "Medial geniculate nuclei",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "medial_nucleus_L",
+          "name": "Medial nucleus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "medial_nucleus_R",
+          "name": "Medial nucleus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "medial_orbital_gyrus_L",
+          "name": "Medial orbital gyrus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "medial_orbital_gyrus_R",
+          "name": "Medial orbital gyrus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "mediodorsal_nucleus_thalamus_L",
+          "name": "Mediodorsal nucleus of thalamus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "mediodorsal_nucleus_thalamus_R",
+          "name": "Mediodorsal nucleus of thalamus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "midbrain_tegmentum_L",
+          "name": "Midbrain tegmentum",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "midbrain_tegmentum_R",
+          "name": "Midbrain tegmentum",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "middle_cerebellar_peduncle_L",
+          "name": "Middle cerebellar peduncle",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "middle_cerebellar_peduncle_R",
+          "name": "Middle cerebellar peduncle",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "middle_frontal_gyrus_L",
+          "name": "Middle frontal gyrus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "middle_frontal_gyrus_R",
+          "name": "Middle frontal gyrus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "middle_temporal_gyrus_L",
+          "name": "Middle temporal gyrus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "middle_temporal_gyrus_R",
+          "name": "Middle temporal gyrus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "midline_nuclear_complex_L",
+          "name": "Midline nuclear complex",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "midline_nuclear_complex_R",
+          "name": "Midline nuclear complex",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "nucleus_accumbens_L",
+          "name": "Nucleus accumbens",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "nucleus_accumbens_R",
+          "name": "Nucleus accumbens",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "occipital_pole_L",
+          "name": "Occipital pole",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "occipital_pole_R",
+          "name": "Occipital pole",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "occipitotemporal_fusiform_gyrus_temporal_part_L",
+          "name": "Occipitotemporal fusiform gyrus temporal part",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "occipitotemporal_fusiform_gyrus_temporal_part_R",
+          "name": "Occipitotemporal fusiform gyrus temporal part",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "olfactory_bulb_L",
+          "name": "Olfactory bulb",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "olfactory_bulb_R",
+          "name": "Olfactory bulb",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "olfactory_tract_L",
+          "name": "Olfactory tract",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "olfactory_tract_R",
+          "name": "Olfactory tract",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "optic_radiation_L",
+          "name": "Optic radiation",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "optic_radiation_R",
+          "name": "Optic radiation",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "optic_tract_L",
+          "name": "Optic tract",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "optic_tract_R",
+          "name": "Optic tract",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "paracentral_lobule_caudal_part_L",
+          "name": "Paracentral lobule caudal part",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "paracentral_lobule_caudal_part_R",
+          "name": "Paracentral lobule caudal part",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "paracentral_lobule_rostral_part_L",
+          "name": "Paracentral lobule rostral part",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "paracentral_lobule_rostral_part_R",
+          "name": "Paracentral lobule rostral part",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "paracingulate_gyrus_L",
+          "name": "Paracingulate gyrus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "paracingulate_gyrus_R",
+          "name": "Paracingulate gyrus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "parafascicular_nucleus_thalamus_L",
+          "name": "Parafascicular nucleus of thalamus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "parafascicular_nucleus_thalamus_R",
+          "name": "Parafascicular nucleus of thalamus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "paravermis_cerebellum_L",
+          "name": "Paravermis of cerebellum",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "paravermis_cerebellum_R",
+          "name": "Paravermis of cerebellum",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "parietal_operculum_L",
+          "name": "Parietal operculum",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "parietal_operculum_R",
+          "name": "Parietal operculum",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "perirhinal_gyrus_rostral_part_fu_gt_L",
+          "name": "Perirhinal gyrus rostral part of Fu Gt",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "perirhinal_gyrus_rostral_part_fu_gt_R",
+          "name": "Perirhinal gyrus rostral part of Fu Gt",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "pineal_body_L",
+          "name": "Pineal body",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "pineal_body_R",
+          "name": "Pineal body",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "piriform_region_L",
+          "name": "Piriform region",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "piriform_region_R",
+          "name": "Piriform region",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "planum_polare_L",
+          "name": "Planum polare",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "planum_polare_R",
+          "name": "Planum polare",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "planum_temporale_L",
+          "name": "Planum temporale",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "planum_temporale_R",
+          "name": "Planum temporale",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "pontine_tegmentum_L",
+          "name": "Pontine tegmentum",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "pontine_tegmentum_R",
+          "name": "Pontine tegmentum",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "postcentral_gyrus_L",
+          "name": "Postcentral gyrus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "postcentral_gyrus_R",
+          "name": "Postcentral gyrus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "posterior_cortical_nucleus_L",
+          "name": "Posterior cortical nucleus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "posterior_cortical_nucleus_R",
+          "name": "Posterior cortical nucleus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "posterior_horn_lateral_ventricle_L",
+          "name": "Posterior horn of lateral ventricle",
+          "side": "L",
+          "organ": "brain",
+          "material": "heart"
+        },
+        {
+          "id": "posterior_horn_lateral_ventricle_R",
+          "name": "Posterior horn of lateral ventricle",
+          "side": "R",
+          "organ": "brain",
+          "material": "heart"
+        },
+        {
+          "id": "posterior_intermediate_orbital_gyrus_L",
+          "name": "Posterior intermediate orbital gyrus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "posterior_intermediate_orbital_gyrus_R",
+          "name": "Posterior intermediate orbital gyrus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "posterior_parahippocampal_gyrus_L",
+          "name": "Posterior parahippocampal gyrus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "posterior_parahippocampal_gyrus_R",
+          "name": "Posterior parahippocampal gyrus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "posteroventral_putamen_L",
+          "name": "Posteroventral putamen",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "posteroventral_putamen_R",
+          "name": "Posteroventral putamen",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "precentral_gyrus_L",
+          "name": "Precentral gyrus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "precentral_gyrus_R",
+          "name": "Precentral gyrus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "precuneus_L",
+          "name": "Precuneus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "precuneus_R",
+          "name": "Precuneus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "preoptic_region_hth_L",
+          "name": "Preoptic region of HTH",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "preoptic_region_hth_R",
+          "name": "Preoptic region of HTH",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "pretectal_region_L",
+          "name": "Pretectal region",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "pretectal_region_R",
+          "name": "Pretectal region",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "pulvinar_thalamus_L",
+          "name": "Pulvinar of thalamus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "pulvinar_thalamus_R",
+          "name": "Pulvinar of thalamus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "putamen_L",
+          "name": "Putamen",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "putamen_R",
+          "name": "Putamen",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "pyramidal_part_medulla_oblongata_L",
+          "name": "Pyramidal part of medulla oblongata",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "pyramidal_part_medulla_oblongata_R",
+          "name": "Pyramidal part of medulla oblongata",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "red_nucleus_L",
+          "name": "Red nucleus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "red_nucleus_R",
+          "name": "Red nucleus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "reuniens_nucleus_medioventral_nucleus_thalamus_L",
+          "name": "Reuniens nucleus medioventral nucleus of thalamus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "reuniens_nucleus_medioventral_nucleus_thalamus_R",
+          "name": "Reuniens nucleus medioventral nucleus of thalamus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "rostral_gyrus_L",
+          "name": "Rostral gyrus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "rostral_gyrus_R",
+          "name": "Rostral gyrus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "septal_nuclei_L",
+          "name": "Septal nuclei",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "septal_nuclei_R",
+          "name": "Septal nuclei",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "short_insular_gyri_L",
+          "name": "Short insular gyri",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "short_insular_gyri_R",
+          "name": "Short insular gyri",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "subcallosal_gyrus_parolfactory_gyrus_L",
+          "name": "Subcallosal gyrus parolfactory gyrus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "subcallosal_gyrus_parolfactory_gyrus_R",
+          "name": "Subcallosal gyrus parolfactory gyrus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "substantia_nigra_L",
+          "name": "Substantia nigra",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "substantia_nigra_R",
+          "name": "Substantia nigra",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "subthalamic_nucleus_L",
+          "name": "Subthalamic nucleus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "subthalamic_nucleus_R",
+          "name": "Subthalamic nucleus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "superior_cerebellar_peduncle_brachium_conjunctivum_L",
+          "name": "Superior cerebellar peduncle brachium conjunctivum",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "superior_cerebellar_peduncle_brachium_conjunctivum_R",
+          "name": "Superior cerebellar peduncle brachium conjunctivum",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "superior_colliculus_L",
+          "name": "Superior colliculus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "superior_colliculus_R",
+          "name": "Superior colliculus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "superior_frontal_gyrus_L",
+          "name": "Superior frontal gyrus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "superior_frontal_gyrus_R",
+          "name": "Superior frontal gyrus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "superior_occipital_gyrus_L",
+          "name": "Superior occipital gyrus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "superior_occipital_gyrus_R",
+          "name": "Superior occipital gyrus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "superior_temporal_gyrus_L",
+          "name": "Superior temporal gyrus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "superior_temporal_gyrus_R",
+          "name": "Superior temporal gyrus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "supramarginal_gyrus_L",
+          "name": "Supramarginal gyrus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "supramarginal_gyrus_R",
+          "name": "Supramarginal gyrus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "supraoptic_region_hth_L",
+          "name": "Supraoptic region of HTH",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "supraoptic_region_hth_R",
+          "name": "Supraoptic region of HTH",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "supraparietal_lobule_L",
+          "name": "Supraparietal lobule",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "supraparietal_lobule_R",
+          "name": "Supraparietal lobule",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "tail_caudate_L",
+          "name": "Tail of caudate",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "tail_caudate_R",
+          "name": "Tail of caudate",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "tail_hippocampus_L",
+          "name": "Tail of hippocampus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "tail_hippocampus_R",
+          "name": "Tail of hippocampus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "tegmentum_medulla_oblongata_L",
+          "name": "Tegmentum of medulla oblongata",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "tegmentum_medulla_oblongata_R",
+          "name": "Tegmentum of medulla oblongata",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "temporal_agranular_insular_cortex_area_tl_L",
+          "name": "Temporal agranular insular cortex area Tl",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "temporal_agranular_insular_cortex_area_tl_R",
+          "name": "Temporal agranular insular cortex area Tl",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "temporal_pole_L",
+          "name": "Temporal pole",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "temporal_pole_R",
+          "name": "Temporal pole",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "thalamus_L",
+          "name": "Thalamus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "thalamus_R",
+          "name": "Thalamus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "third_ventricle_L",
+          "name": "Third ventricle",
+          "side": "L",
+          "organ": "brain",
+          "material": "heart"
+        },
+        {
+          "id": "third_ventricle_R",
+          "name": "Third ventricle",
+          "side": "R",
+          "organ": "brain",
+          "material": "heart"
+        },
+        {
+          "id": "transverse_temporal_gyrus_heschls_gyrus_L",
+          "name": "Transverse temporal gyrus Heschls gyrus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "transverse_temporal_gyrus_heschls_gyrus_R",
+          "name": "Transverse temporal gyrus Heschls gyrus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "tuberal_region_hth_L",
+          "name": "Tuberal region of HTH",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "tuberal_region_hth_R",
+          "name": "Tuberal region of HTH",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "ventral_anterior_nucleus_thalamus_L",
+          "name": "Ventral anterior nucleus of thalamus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "ventral_anterior_nucleus_thalamus_R",
+          "name": "Ventral anterior nucleus of thalamus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "ventral_lateral_nucleus_thalamus_L",
+          "name": "Ventral lateral nucleus of thalamus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "ventral_lateral_nucleus_thalamus_R",
+          "name": "Ventral lateral nucleus of thalamus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "ventral_posterior_lateral_nucleus_L",
+          "name": "Ventral posterior lateral nucleus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "ventral_posterior_lateral_nucleus_R",
+          "name": "Ventral posterior lateral nucleus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "ventral_posterior_medial_nucleus_L",
+          "name": "Ventral posterior medial nucleus",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "ventral_posterior_medial_nucleus_R",
+          "name": "Ventral posterior medial nucleus",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "white_matter_forebrain_L",
+          "name": "White matter of forebrain",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "white_matter_forebrain_R",
+          "name": "White matter of forebrain",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "white_matter_hindbrain_L",
+          "name": "White matter of hindbrain",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "white_matter_hindbrain_R",
+          "name": "White matter of hindbrain",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "zona_incerta_L",
+          "name": "Zona incerta",
+          "side": "L",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "zona_incerta_R",
+          "name": "Zona incerta",
+          "side": "R",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "c1_segment_cervical_spinal_cord",
+          "name": "C1 segment of cervical spinal cord",
+          "material": "nerve"
+        },
+        {
+          "id": "c2_segment_cervical_spinal_cord",
+          "name": "C2 segment of cervical spinal cord",
+          "material": "nerve"
+        },
+        {
+          "id": "c3_segment_cervical_spinal_cord",
+          "name": "C3 segment of cervical spinal cord",
+          "material": "nerve"
+        },
+        {
+          "id": "c4_segment_cervical_spinal_cord",
+          "name": "C4 segment of cervical spinal cord",
+          "material": "nerve"
+        },
+        {
+          "id": "c5_segment_cervical_spinal_cord",
+          "name": "C5 segment of cervical spinal cord",
+          "material": "nerve"
+        },
+        {
+          "id": "c6_segment_cervical_spinal_cord",
+          "name": "C6 segment of cervical spinal cord",
+          "material": "nerve"
+        },
+        {
+          "id": "c7_segment_cervical_spinal_cord",
+          "name": "C7 segment of cervical spinal cord",
+          "material": "nerve"
+        },
+        {
+          "id": "c8_segment_cervical_spinal_cord",
+          "name": "C8 segment of cervical spinal cord",
+          "material": "nerve"
+        },
+        {
+          "id": "aqueous_humor_L",
+          "name": "Aqueous humor",
+          "side": "L",
+          "organ": "eye",
+          "material": "eye"
+        },
+        {
+          "id": "aqueous_humor_R",
+          "name": "Aqueous humor",
+          "side": "R",
+          "organ": "eye",
+          "material": "eye"
+        },
+        {
+          "id": "bulbar_conjunctiva_L",
+          "name": "Bulbar conjunctiva",
+          "side": "L",
+          "organ": "eye",
+          "material": "eye"
+        },
+        {
+          "id": "bulbar_conjunctiva_R",
+          "name": "Bulbar conjunctiva",
+          "side": "R",
+          "organ": "eye",
+          "material": "eye"
+        },
+        {
+          "id": "ciliary_body_L",
+          "name": "Ciliary body",
+          "side": "L",
+          "organ": "eye",
+          "material": "eye"
+        },
+        {
+          "id": "ciliary_body_R",
+          "name": "Ciliary body",
+          "side": "R",
+          "organ": "eye",
+          "material": "eye"
+        },
+        {
+          "id": "ciliary_muscle_L",
+          "name": "Ciliary muscle",
+          "side": "L",
+          "organ": "eye",
+          "material": "eye"
+        },
+        {
+          "id": "ciliary_muscle_R",
+          "name": "Ciliary muscle",
+          "side": "R",
+          "organ": "eye",
+          "material": "eye"
+        },
+        {
+          "id": "ciliary_processes_L",
+          "name": "Ciliary processes",
+          "side": "L",
+          "organ": "eye",
+          "material": "eye"
+        },
+        {
+          "id": "ciliary_processes_R",
+          "name": "Ciliary processes",
+          "side": "R",
+          "organ": "eye",
+          "material": "eye"
+        },
+        {
+          "id": "cornea_L",
+          "name": "Cornea",
+          "side": "L",
+          "organ": "eye",
+          "material": "eyeClear"
+        },
+        {
+          "id": "cornea_R",
+          "name": "Cornea",
+          "side": "R",
+          "organ": "eye",
+          "material": "eyeClear"
+        },
+        {
+          "id": "corneo_scleral_junction_L",
+          "name": "Corneo scleral junction",
+          "side": "L",
+          "organ": "eye",
+          "material": "eye"
+        },
+        {
+          "id": "corneo_scleral_junction_R",
+          "name": "Corneo scleral junction",
+          "side": "R",
+          "organ": "eye",
+          "material": "eye"
+        },
+        {
+          "id": "dura_mater_L",
+          "name": "Dura mater",
+          "side": "L",
+          "material": "nerve"
+        },
+        {
+          "id": "dura_mater_R",
+          "name": "Dura mater",
+          "side": "R",
+          "material": "nerve"
+        },
+        {
+          "id": "eigth_thoracic_spinal_cord_segment",
+          "name": "Eigth thoracic spinal cord segment",
+          "material": "nerve"
+        },
+        {
+          "id": "eleventh_thoracic_spinal_cord_segment",
+          "name": "Eleventh thoracic spinal cord segment",
+          "material": "nerve"
+        },
+        {
+          "id": "fifth_lumbar_spinal_cord_segment",
+          "name": "Fifth lumbar spinal cord segment",
+          "material": "nerve"
+        },
+        {
+          "id": "fifth_thoracic_spinal_cord_segment",
+          "name": "Fifth thoracic spinal cord segment",
+          "material": "nerve"
+        },
+        {
+          "id": "first_lumbar_spinal_cord_segment",
+          "name": "First lumbar spinal cord segment",
+          "material": "nerve"
+        },
+        {
+          "id": "first_sacral_spinal_cord_segment",
+          "name": "First sacral spinal cord segment",
+          "material": "nerve"
+        },
+        {
+          "id": "first_thoracic_spinal_cord_segment",
+          "name": "First thoracic spinal cord segment",
+          "material": "nerve"
+        },
+        {
+          "id": "fourth_lumbar_spinal_cord_segment",
+          "name": "Fourth lumbar spinal cord segment",
+          "material": "nerve"
+        },
+        {
+          "id": "fourth_sacral_spinal_cord_segment",
+          "name": "Fourth sacral spinal cord segment",
+          "material": "nerve"
+        },
+        {
+          "id": "fourth_thoracic_spinal_cord_segment",
+          "name": "Fourth thoracic spinal cord segment",
+          "material": "nerve"
+        },
+        {
+          "id": "fovea_L",
+          "name": "Fovea",
+          "side": "L",
+          "organ": "eye",
+          "material": "eye"
+        },
+        {
+          "id": "fovea_R",
+          "name": "Fovea",
+          "side": "R",
+          "organ": "eye",
+          "material": "eye"
+        },
+        {
+          "id": "iris_L",
+          "name": "Iris",
+          "side": "L",
+          "organ": "eye",
+          "material": "iris"
+        },
+        {
+          "id": "iris_R",
+          "name": "Iris",
+          "side": "R",
+          "organ": "eye",
+          "material": "iris"
+        },
+        {
+          "id": "left_optic_nerve",
+          "name": "Left optic nerve",
+          "material": "nerve"
+        },
+        {
+          "id": "lens_L",
+          "name": "Lens",
+          "side": "L",
+          "organ": "eye",
+          "material": "eyeClear"
+        },
+        {
+          "id": "lens_R",
+          "name": "Lens",
+          "side": "R",
+          "organ": "eye",
+          "material": "eyeClear"
+        },
+        {
+          "id": "macula_lutea_L",
+          "name": "Macula lutea",
+          "side": "L",
+          "organ": "eye",
+          "material": "eye"
+        },
+        {
+          "id": "macula_lutea_R",
+          "name": "Macula lutea",
+          "side": "R",
+          "organ": "eye",
+          "material": "eye"
+        },
+        {
+          "id": "ninth_thoracic_spinal_cord_segment",
+          "name": "Ninth thoracic spinal cord segment",
+          "material": "nerve"
+        },
+        {
+          "id": "optic_chiasm",
+          "name": "Optic chiasm",
+          "organ": "brain",
+          "material": "brain"
+        },
+        {
+          "id": "optic_choroid_L",
+          "name": "Optic choroid",
+          "side": "L",
+          "organ": "eye",
+          "material": "eye"
+        },
+        {
+          "id": "optic_choroid_R",
+          "name": "Optic choroid",
+          "side": "R",
+          "organ": "eye",
+          "material": "eye"
+        },
+        {
+          "id": "optic_disc_L",
+          "name": "Optic disc",
+          "side": "L",
+          "organ": "eye",
+          "material": "eye"
+        },
+        {
+          "id": "optic_disc_R",
+          "name": "Optic disc",
+          "side": "R",
+          "organ": "eye",
+          "material": "eye"
+        },
+        {
+          "id": "ora_serrata_retina_L",
+          "name": "Ora serrata of retina",
+          "side": "L",
+          "organ": "eye",
+          "material": "retina"
+        },
+        {
+          "id": "ora_serrata_retina_R",
+          "name": "Ora serrata of retina",
+          "side": "R",
+          "organ": "eye",
+          "material": "retina"
+        },
+        {
+          "id": "palpebral_conjunctiva_left_lower_eyelid",
+          "name": "Palpebral conjunctiva of left lower eyelid",
+          "organ": "eye",
+          "material": "eye"
+        },
+        {
+          "id": "palpebral_conjunctiva_left_upper_eyelid",
+          "name": "Palpebral conjunctiva of left upper eyelid",
+          "organ": "eye",
+          "material": "eye"
+        },
+        {
+          "id": "palpebral_conjunctiva_right_lower_eyelid",
+          "name": "Palpebral conjunctiva of right lower eyelid",
+          "organ": "eye",
+          "material": "eye"
+        },
+        {
+          "id": "palpebral_conjunctiva_right_upper_eyelid",
+          "name": "Palpebral conjunctiva of right upper eyelid",
+          "organ": "eye",
+          "material": "eye"
+        },
+        {
+          "id": "pupil_L",
+          "name": "Pupil",
+          "side": "L",
+          "organ": "eye",
+          "material": "eye"
+        },
+        {
+          "id": "pupil_R",
+          "name": "Pupil",
+          "side": "R",
+          "organ": "eye",
+          "material": "eye"
+        },
+        {
+          "id": "retina_L",
+          "name": "Retina",
+          "side": "L",
+          "organ": "eye",
+          "material": "retina"
+        },
+        {
+          "id": "retina_R",
+          "name": "Retina",
+          "side": "R",
+          "organ": "eye",
+          "material": "retina"
+        },
+        {
+          "id": "right_optic_nerve",
+          "name": "Right optic nerve",
+          "material": "nerve"
+        },
+        {
+          "id": "schlemms_canal_L",
+          "name": "Schlemms canal",
+          "side": "L",
+          "organ": "eye",
+          "material": "eye"
+        },
+        {
+          "id": "schlemms_canal_R",
+          "name": "Schlemms canal",
+          "side": "R",
+          "organ": "eye",
+          "material": "eye"
+        },
+        {
+          "id": "sclera_L",
+          "name": "Sclera",
+          "side": "L",
+          "organ": "eye",
+          "material": "eye"
+        },
+        {
+          "id": "sclera_R",
+          "name": "Sclera",
+          "side": "R",
+          "organ": "eye",
+          "material": "eye"
+        },
+        {
+          "id": "second_lumbar_spinal_cord_segment",
+          "name": "Second lumbar spinal cord segment",
+          "material": "nerve"
+        },
+        {
+          "id": "second_sacral_spinal_cord_segment",
+          "name": "Second sacral spinal cord segment",
+          "material": "nerve"
+        },
+        {
+          "id": "second_thoracic_spinal_cord_segment",
+          "name": "Second thoracic spinal cord segment",
+          "material": "nerve"
+        },
+        {
+          "id": "seventh_thoracic_spinal_cord_segment",
+          "name": "Seventh thoracic spinal cord segment",
+          "material": "nerve"
+        },
+        {
+          "id": "sixth_thoracic_spinal_cord_segment",
+          "name": "Sixth thoracic spinal cord segment",
+          "material": "nerve"
+        },
+        {
+          "id": "suspensory_ligament_lens_L",
+          "name": "Suspensory ligament of lens",
+          "side": "L",
+          "organ": "eye",
+          "material": "eyeClear"
+        },
+        {
+          "id": "suspensory_ligament_lens_R",
+          "name": "Suspensory ligament of lens",
+          "side": "R",
+          "organ": "eye",
+          "material": "eyeClear"
+        },
+        {
+          "id": "tenth_thoracic_spinal_cord_segment",
+          "name": "Tenth thoracic spinal cord segment",
+          "material": "nerve"
+        },
+        {
+          "id": "third_lumbar_spinal_cord_segment",
+          "name": "Third lumbar spinal cord segment",
+          "material": "nerve"
+        },
+        {
+          "id": "third_sacral_spinal_cord_segment",
+          "name": "Third sacral spinal cord segment",
+          "material": "nerve"
+        },
+        {
+          "id": "third_thoracic_spinal_cord_segment",
+          "name": "Third thoracic spinal cord segment",
+          "material": "nerve"
+        },
+        {
+          "id": "trabecular_meshwork_L",
+          "name": "Trabecular meshwork",
+          "side": "L",
+          "organ": "eye",
+          "material": "eye"
+        },
+        {
+          "id": "trabecular_meshwork_R",
+          "name": "Trabecular meshwork",
+          "side": "R",
+          "organ": "eye",
+          "material": "eye"
+        },
+        {
+          "id": "twelfth_thoracic_spinal_cord_segment",
+          "name": "Twelfth thoracic spinal cord segment",
+          "material": "nerve"
+        },
+        {
+          "id": "vitreous_humor_L",
+          "name": "Vitreous humor",
+          "side": "L",
+          "organ": "eye",
+          "material": "eyeClear"
+        },
+        {
+          "id": "vitreous_humor_R",
+          "name": "Vitreous humor",
+          "side": "R",
+          "organ": "eye",
+          "material": "eyeClear"
+        }
+      ]
+    },
+    {
+      "id": "macro-female.skeleton",
+      "scale": "macro",
+      "body": "female",
+      "kind": "system",
+      "system": "skeleton",
+      "layer": "skeleton",
+      "label": "Squelette (partiel)",
+      "source": "hra-female",
+      "author": "Kristen Browne, Heidi Schlehlein (HuBMAP, NIH)",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://humanatlas.io/3d-reference-library",
+      "attribution": "Corps féminin : Kristen Browne, Heidi Schlehlein. 2023. 3D Reference Organ Set for Female, v1.5. HuBMAP Human Reference Atlas, https://doi.org/10.48539/HBM352.BTSQ.586, CC BY 4.0. Segmenté à partir de la Visible Human Female (National Library of Medicine). Modifié pour l'Homme (décimation, renommage, matériaux).",
+      "credits": [],
+      "compression": "draco",
+      "transform": {
+        "scale": 1.0,
+        "position": [
+          0.005841,
+          0.794761,
+          0.057976
+        ]
+      },
+      "bounds": {
+        "min": [
+          -0.1845,
+          0.0617,
+          -0.1245
+        ],
+        "max": [
+          0.1753,
+          1.5127,
+          0.0583
+        ]
+      },
+      "lods": [
+        {
+          "level": 0,
+          "ratio": 1.0,
+          "path": "assets/macro-female/skeleton/skeleton_lod0.glb",
+          "bytes": 1466228,
+          "triangles": 565844
+        },
+        {
+          "level": 1,
+          "ratio": 0.35,
+          "path": "assets/macro-female/skeleton/skeleton_lod1.glb",
+          "bytes": 731724,
+          "triangles": 199424
+        },
+        {
+          "level": 2,
+          "ratio": 0.1,
+          "path": "assets/macro-female/skeleton/skeleton_lod2.glb",
+          "bytes": 316504,
+          "triangles": 58520
+        }
+      ],
+      "structures": [
+        {
+          "id": "anterior_cruciate_enthesis_L",
+          "name": "Anterior cruciate enthesis",
+          "side": "L",
+          "material": "bone"
+        },
+        {
+          "id": "anterior_cruciate_enthesis_R",
+          "name": "Anterior cruciate enthesis",
+          "side": "R",
+          "material": "bone"
+        },
+        {
+          "id": "anterior_cruciate_ligament_knee_L",
+          "name": "Anterior cruciate ligament of knee",
+          "side": "L",
+          "material": "tendon"
+        },
+        {
+          "id": "anterior_cruciate_ligament_knee_R",
+          "name": "Anterior cruciate ligament of knee",
+          "side": "R",
+          "material": "tendon"
+        },
+        {
+          "id": "anterolateral_ligament_knee_L",
+          "name": "Anterolateral ligament of knee",
+          "side": "L",
+          "material": "tendon"
+        },
+        {
+          "id": "anterolateral_ligament_knee_R",
+          "name": "Anterolateral ligament of knee",
+          "side": "R",
+          "material": "tendon"
+        },
+        {
+          "id": "articular_cartilage_knee_L",
+          "name": "Articular cartilage of knee",
+          "side": "L",
+          "material": "cartilage"
+        },
+        {
+          "id": "articular_cartilage_knee_R",
+          "name": "Articular cartilage of knee",
+          "side": "R",
+          "material": "cartilage"
+        },
+        {
+          "id": "cervical_vertebra_1",
+          "name": "Cervical vertebra 1",
+          "material": "bone"
+        },
+        {
+          "id": "cervical_vertebra_2",
+          "name": "Cervical vertebra 2",
+          "material": "bone"
+        },
+        {
+          "id": "cervical_vertebra_3",
+          "name": "Cervical vertebra 3",
+          "material": "bone"
+        },
+        {
+          "id": "cervical_vertebra_4",
+          "name": "Cervical vertebra 4",
+          "material": "bone"
+        },
+        {
+          "id": "cervical_vertebra_5",
+          "name": "Cervical vertebra 5",
+          "material": "bone"
+        },
+        {
+          "id": "cervical_vertebra_6",
+          "name": "Cervical vertebra 6",
+          "material": "bone"
+        },
+        {
+          "id": "cervical_vertebra_7",
+          "name": "Cervical vertebra 7",
+          "material": "bone"
+        },
+        {
+          "id": "coccyx",
+          "name": "Coccyx",
+          "material": "bone"
+        },
+        {
+          "id": "distal_most_point_medial_condyle_L",
+          "name": "Distal most point of medial condyle",
+          "side": "L",
+          "material": "bone"
+        },
+        {
+          "id": "distal_most_point_medial_condyle_R",
+          "name": "Distal most point of medial condyle",
+          "side": "R",
+          "material": "bone"
+        },
+        {
+          "id": "femur_L",
+          "name": "Femur",
+          "side": "L",
+          "fma": "FMA9611",
+          "material": "bone"
+        },
+        {
+          "id": "femur_R",
+          "name": "Femur",
+          "side": "R",
+          "fma": "FMA9611",
+          "material": "bone"
+        },
+        {
+          "id": "fibula_L",
+          "name": "Fibula",
+          "side": "L",
+          "material": "bone"
+        },
+        {
+          "id": "fibula_R",
+          "name": "Fibula",
+          "side": "R",
+          "material": "bone"
+        },
+        {
+          "id": "fibular_collateral_ligament_L",
+          "name": "Fibular collateral ligament",
+          "side": "L",
+          "material": "tendon"
+        },
+        {
+          "id": "fibular_collateral_ligament_R",
+          "name": "Fibular collateral ligament",
+          "side": "R",
+          "material": "tendon"
+        },
+        {
+          "id": "ilium_compact_bone_L",
+          "name": "Ilium compact bone",
+          "side": "L",
+          "material": "bone"
+        },
+        {
+          "id": "ilium_compact_bone_R",
+          "name": "Ilium compact bone",
+          "side": "R",
+          "material": "bone"
+        },
+        {
+          "id": "ilium_spongy_bone_L",
+          "name": "Ilium spongy bone",
+          "side": "L",
+          "material": "bone"
+        },
+        {
+          "id": "ilium_spongy_bone_R",
+          "name": "Ilium spongy bone",
+          "side": "R",
+          "material": "bone"
+        },
+        {
+          "id": "intercondylar_fossa_L",
+          "name": "Intercondylar fossa",
+          "side": "L",
+          "material": "bone"
+        },
+        {
+          "id": "intercondylar_fossa_R",
+          "name": "Intercondylar fossa",
+          "side": "R",
+          "material": "bone"
+        },
+        {
+          "id": "ischium_compact_bone_L",
+          "name": "Ischium compact bone",
+          "side": "L",
+          "material": "bone"
+        },
+        {
+          "id": "ischium_compact_bone_R",
+          "name": "Ischium compact bone",
+          "side": "R",
+          "material": "bone"
+        },
+        {
+          "id": "ischium_spongy_bone_L",
+          "name": "Ischium spongy bone",
+          "side": "L",
+          "material": "bone"
+        },
+        {
+          "id": "ischium_spongy_bone_R",
+          "name": "Ischium spongy bone",
+          "side": "R",
+          "material": "bone"
+        },
+        {
+          "id": "lateral_condyle_femur_frontal_L",
+          "name": "Lateral condyle of femur frontal",
+          "side": "L",
+          "material": "bone"
+        },
+        {
+          "id": "lateral_condyle_femur_frontal_R",
+          "name": "Lateral condyle of femur frontal",
+          "side": "R",
+          "material": "bone"
+        },
+        {
+          "id": "lateral_condyle_femur_inf_L",
+          "name": "Lateral condyle of femur inf",
+          "side": "L",
+          "material": "bone"
+        },
+        {
+          "id": "lateral_condyle_femur_inf_R",
+          "name": "Lateral condyle of femur inf",
+          "side": "R",
+          "material": "bone"
+        },
+        {
+          "id": "lateral_condyle_femur_sup_L",
+          "name": "Lateral condyle of femur sup",
+          "side": "L",
+          "material": "bone"
+        },
+        {
+          "id": "lateral_condyle_femur_sup_R",
+          "name": "Lateral condyle of femur sup",
+          "side": "R",
+          "material": "bone"
+        },
+        {
+          "id": "lateral_epicondylar_enthesis_L",
+          "name": "Lateral epicondylar enthesis",
+          "side": "L",
+          "material": "bone"
+        },
+        {
+          "id": "lateral_epicondylar_enthesis_R",
+          "name": "Lateral epicondylar enthesis",
+          "side": "R",
+          "material": "bone"
+        },
+        {
+          "id": "lateral_perichondular_surface_L",
+          "name": "Lateral perichondular surface",
+          "side": "L",
+          "material": "bone"
+        },
+        {
+          "id": "lateral_perichondular_surface_R",
+          "name": "Lateral perichondular surface",
+          "side": "R",
+          "material": "bone"
+        },
+        {
+          "id": "left_tibial_collateral_ligament",
+          "name": "Left tibial collateral ligament",
+          "material": "tendon"
+        },
+        {
+          "id": "lumbar_vertebra_1",
+          "name": "Lumbar vertebra 1",
+          "material": "bone"
+        },
+        {
+          "id": "lumbar_vertebra_2",
+          "name": "Lumbar vertebra 2",
+          "material": "bone"
+        },
+        {
+          "id": "lumbar_vertebra_3",
+          "name": "Lumbar vertebra 3",
+          "material": "bone"
+        },
+        {
+          "id": "lumbar_vertebra_4",
+          "name": "Lumbar vertebra 4",
+          "material": "bone"
+        },
+        {
+          "id": "lumbar_vertebra_5",
+          "name": "Lumbar vertebra 5",
+          "material": "bone"
+        },
+        {
+          "id": "lumbar_vertebra_6",
+          "name": "Lumbar vertebra 6",
+          "material": "bone"
+        },
+        {
+          "id": "medial_condyle_left_femur_inf",
+          "name": "Medial condyle of left femur inf",
+          "material": "bone"
+        },
+        {
+          "id": "medial_condyle_left_femur_sup",
+          "name": "Medial condyle of left femur sup",
+          "material": "bone"
+        },
+        {
+          "id": "medial_condyle_right_femur_inf",
+          "name": "Medial condyle of right femur inf",
+          "material": "bone"
+        },
+        {
+          "id": "medial_condyle_right_femur_sup",
+          "name": "Medial condyle of right femur sup",
+          "material": "bone"
+        },
+        {
+          "id": "medial_epicondylar_enthesis_L",
+          "name": "Medial epicondylar enthesis",
+          "side": "L",
+          "material": "bone"
+        },
+        {
+          "id": "medial_epicondylar_enthesis_R",
+          "name": "Medial epicondylar enthesis",
+          "side": "R",
+          "material": "bone"
+        },
+        {
+          "id": "medial_perichondular_surface_L",
+          "name": "Medial perichondular surface",
+          "side": "L",
+          "material": "bone"
+        },
+        {
+          "id": "medial_perichondular_surface_R",
+          "name": "Medial perichondular surface",
+          "side": "R",
+          "material": "bone"
+        },
+        {
+          "id": "meniscus_L",
+          "name": "Meniscus",
+          "side": "L",
+          "material": "cartilage"
+        },
+        {
+          "id": "meniscus_R",
+          "name": "Meniscus",
+          "side": "R",
+          "material": "cartilage"
+        },
+        {
+          "id": "patella_L",
+          "name": "Patella",
+          "side": "L",
+          "material": "bone"
+        },
+        {
+          "id": "patella_R",
+          "name": "Patella",
+          "side": "R",
+          "material": "bone"
+        },
+        {
+          "id": "patellar_ligament_L",
+          "name": "Patellar ligament",
+          "side": "L",
+          "material": "tendon"
+        },
+        {
+          "id": "patellar_ligament_R",
+          "name": "Patellar ligament",
+          "side": "R",
+          "material": "tendon"
+        },
+        {
+          "id": "posterior_cruciate_enthesis_L",
+          "name": "Posterior cruciate enthesis",
+          "side": "L",
+          "material": "bone"
+        },
+        {
+          "id": "posterior_cruciate_enthesis_R",
+          "name": "Posterior cruciate enthesis",
+          "side": "R",
+          "material": "bone"
+        },
+        {
+          "id": "posterior_cruciate_ligament_knee_L",
+          "name": "Posterior cruciate ligament of knee",
+          "side": "L",
+          "material": "tendon"
+        },
+        {
+          "id": "posterior_cruciate_ligament_knee_R",
+          "name": "Posterior cruciate ligament of knee",
+          "side": "R",
+          "material": "tendon"
+        },
+        {
+          "id": "pubis_compact_bone_L",
+          "name": "Pubis compact bone",
+          "side": "L",
+          "material": "bone"
+        },
+        {
+          "id": "pubis_compact_bone_R",
+          "name": "Pubis compact bone",
+          "side": "R",
+          "material": "bone"
+        },
+        {
+          "id": "pubis_spongy_bone_L",
+          "name": "Pubis spongy bone",
+          "side": "L",
+          "material": "bone"
+        },
+        {
+          "id": "pubis_spongy_bone_R",
+          "name": "Pubis spongy bone",
+          "side": "R",
+          "material": "bone"
+        },
+        {
+          "id": "right_tibial_collateral_ligament",
+          "name": "Right tibial collateral ligament",
+          "material": "tendon"
+        },
+        {
+          "id": "sacrum",
+          "name": "Sacrum",
+          "material": "bone"
+        },
+        {
+          "id": "thoracic_vertebra_1",
+          "name": "Thoracic vertebra 1",
+          "material": "bone"
+        },
+        {
+          "id": "thoracic_vertebra_10",
+          "name": "Thoracic vertebra 10",
+          "material": "bone"
+        },
+        {
+          "id": "thoracic_vertebra_11",
+          "name": "Thoracic vertebra 11",
+          "material": "bone"
+        },
+        {
+          "id": "thoracic_vertebra_12",
+          "name": "Thoracic vertebra 12",
+          "material": "bone"
+        },
+        {
+          "id": "thoracic_vertebra_2",
+          "name": "Thoracic vertebra 2",
+          "material": "bone"
+        },
+        {
+          "id": "thoracic_vertebra_3",
+          "name": "Thoracic vertebra 3",
+          "material": "bone"
+        },
+        {
+          "id": "thoracic_vertebra_4",
+          "name": "Thoracic vertebra 4",
+          "material": "bone"
+        },
+        {
+          "id": "thoracic_vertebra_5",
+          "name": "Thoracic vertebra 5",
+          "material": "bone"
+        },
+        {
+          "id": "thoracic_vertebra_6",
+          "name": "Thoracic vertebra 6",
+          "material": "bone"
+        },
+        {
+          "id": "thoracic_vertebra_7",
+          "name": "Thoracic vertebra 7",
+          "material": "bone"
+        },
+        {
+          "id": "thoracic_vertebra_8",
+          "name": "Thoracic vertebra 8",
+          "material": "bone"
+        },
+        {
+          "id": "thoracic_vertebra_9",
+          "name": "Thoracic vertebra 9",
+          "material": "bone"
+        },
+        {
+          "id": "tibia_L",
+          "name": "Tibia",
+          "side": "L",
+          "material": "bone"
+        },
+        {
+          "id": "tibia_R",
+          "name": "Tibia",
+          "side": "R",
+          "material": "bone"
+        },
+        {
+          "id": "trochlear_groove_L",
+          "name": "Trochlear groove",
+          "side": "L",
+          "material": "bone"
+        },
+        {
+          "id": "trochlear_groove_R",
+          "name": "Trochlear groove",
+          "side": "R",
+          "material": "bone"
+        }
+      ]
+    },
+    {
+      "id": "macro-female.skin",
+      "scale": "macro",
+      "body": "female",
+      "kind": "system",
+      "system": "skin",
+      "layer": "skin",
+      "label": "Peau",
+      "source": "hra-female",
+      "author": "Kristen Browne, Heidi Schlehlein (HuBMAP, NIH)",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://humanatlas.io/3d-reference-library",
+      "attribution": "Corps féminin : Kristen Browne, Heidi Schlehlein. 2023. 3D Reference Organ Set for Female, v1.5. HuBMAP Human Reference Atlas, https://doi.org/10.48539/HBM352.BTSQ.586, CC BY 4.0. Segmenté à partir de la Visible Human Female (National Library of Medicine). Modifié pour l'Homme (décimation, renommage, matériaux).",
+      "credits": [],
+      "compression": "draco",
+      "transform": {
+        "scale": 1.0,
+        "position": [
+          0.005841,
+          0.794761,
+          0.057976
+        ]
+      },
+      "bounds": {
+        "min": [
+          -0.4837,
+          0.0,
+          -0.1646
+        ],
+        "max": [
+          0.4837,
+          1.6663,
+          0.1646
+        ]
+      },
+      "lods": [
+        {
+          "level": 0,
+          "ratio": 1.0,
+          "path": "assets/macro-female/skin/skin_lod0.glb",
+          "bytes": 450352,
+          "triangles": 382640
+        },
+        {
+          "level": 1,
+          "ratio": 0.35,
+          "path": "assets/macro-female/skin/skin_lod1.glb",
+          "bytes": 277612,
+          "triangles": 133924
+        },
+        {
+          "level": 2,
+          "ratio": 0.1,
+          "path": "assets/macro-female/skin/skin_lod2.glb",
+          "bytes": 95552,
+          "triangles": 38264
+        }
+      ],
+      "structures": [
+        {
+          "id": "skin",
+          "name": "Skin",
+          "material": "skin"
+        }
+      ]
+    },
+    {
+      "id": "macro-female.vascular",
+      "scale": "macro",
+      "body": "female",
+      "kind": "system",
+      "system": "vascular",
+      "layer": "vascular",
+      "label": "Réseau vasculaire",
+      "source": "hra-female",
+      "author": "Kristen Browne, Heidi Schlehlein (HuBMAP, NIH)",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://humanatlas.io/3d-reference-library",
+      "attribution": "Corps féminin : Kristen Browne, Heidi Schlehlein. 2023. 3D Reference Organ Set for Female, v1.5. HuBMAP Human Reference Atlas, https://doi.org/10.48539/HBM352.BTSQ.586, CC BY 4.0. Segmenté à partir de la Visible Human Female (National Library of Medicine). Modifié pour l'Homme (décimation, renommage, matériaux).",
+      "credits": [],
+      "compression": "draco",
+      "transform": {
+        "scale": 1.0,
+        "position": [
+          0.005841,
+          0.794761,
+          0.057976
+        ]
+      },
+      "bounds": {
+        "min": [
+          -0.0837,
+          0.779,
+          -0.0952
+        ],
+        "max": [
+          0.1322,
+          1.5782,
+          0.0916
+        ]
+      },
+      "lods": [
+        {
+          "level": 0,
+          "ratio": 1.0,
+          "path": "assets/macro-female/vascular/vascular_lod0.glb",
+          "bytes": 1167176,
+          "triangles": 404980
+        },
+        {
+          "level": 1,
+          "ratio": 0.35,
+          "path": "assets/macro-female/vascular/vascular_lod1.glb",
+          "bytes": 638568,
+          "triangles": 141906
+        },
+        {
+          "level": 2,
+          "ratio": 0.1,
+          "path": "assets/macro-female/vascular/vascular_lod2.glb",
+          "bytes": 309532,
+          "triangles": 40766
+        }
+      ],
+      "structures": [
+        {
+          "id": "anterior_cardiac_vein",
+          "name": "Anterior cardiac vein",
+          "material": "vein"
+        },
+        {
+          "id": "anterior_segmental_right_hepatic_artery",
+          "name": "Anterior segmental right hepatic artery",
+          "material": "artery"
+        },
+        {
+          "id": "aortic_arch",
+          "name": "Aortic arch",
+          "material": "artery"
+        },
+        {
+          "id": "ascending_aorta",
+          "name": "Ascending aorta",
+          "material": "artery"
+        },
+        {
+          "id": "brachiocephalic_artery_a",
+          "name": "Brachiocephalic artery a",
+          "material": "artery"
+        },
+        {
+          "id": "brachiocephalic_artery_b",
+          "name": "Brachiocephalic artery b",
+          "material": "artery"
+        },
+        {
+          "id": "celiac_trunk",
+          "name": "Celiac trunk",
+          "material": "artery"
+        },
+        {
+          "id": "central_retinal_artery_L",
+          "name": "Central retinal artery",
+          "side": "L",
+          "material": "artery"
+        },
+        {
+          "id": "central_retinal_artery_R",
+          "name": "Central retinal artery",
+          "side": "R",
+          "material": "artery"
+        },
+        {
+          "id": "central_retinal_vein_L",
+          "name": "Central retinal vein",
+          "side": "L",
+          "material": "vein"
+        },
+        {
+          "id": "central_retinal_vein_R",
+          "name": "Central retinal vein",
+          "side": "R",
+          "material": "vein"
+        },
+        {
+          "id": "colic_surface_spleen",
+          "name": "Colic surface of spleen",
+          "material": "artery"
+        },
+        {
+          "id": "common_hepatic_artery",
+          "name": "Common hepatic artery",
+          "material": "artery"
+        },
+        {
+          "id": "coronary_sinus",
+          "name": "Coronary sinus",
+          "material": "artery"
+        },
+        {
+          "id": "cystic_artery",
+          "name": "Cystic artery",
+          "material": "artery"
+        },
+        {
+          "id": "cystic_vein",
+          "name": "Cystic vein",
+          "material": "vein"
+        },
+        {
+          "id": "descending_aorta_a",
+          "name": "Descending aorta a",
+          "material": "artery"
+        },
+        {
+          "id": "descending_aorta_b",
+          "name": "Descending aorta b",
+          "material": "artery"
+        },
+        {
+          "id": "diagonal_branch_left_anterior_descending_artery",
+          "name": "Diagonal branch of left anterior descending artery",
+          "material": "artery"
+        },
+        {
+          "id": "diaphragmatic_surface_spleen",
+          "name": "Diaphragmatic surface of spleen",
+          "material": "artery"
+        },
+        {
+          "id": "gastric_surface_spleen",
+          "name": "Gastric surface of spleen",
+          "material": "artery"
+        },
+        {
+          "id": "great_cardiac_vein",
+          "name": "Great cardiac vein",
+          "material": "vein"
+        },
+        {
+          "id": "hepatic_portal_vein",
+          "name": "Hepatic portal vein",
+          "material": "vein"
+        },
+        {
+          "id": "hilum_spleen",
+          "name": "Hilum of spleen",
+          "material": "artery"
+        },
+        {
+          "id": "ileocolic_artery",
+          "name": "Ileocolic artery",
+          "material": "artery"
+        },
+        {
+          "id": "ileocolic_vein",
+          "name": "Ileocolic vein",
+          "material": "vein"
+        },
+        {
+          "id": "inferior_mesenteric_artery",
+          "name": "Inferior mesenteric artery",
+          "material": "artery"
+        },
+        {
+          "id": "inferior_mesenteric_vein",
+          "name": "Inferior mesenteric vein",
+          "material": "vein"
+        },
+        {
+          "id": "inferior_ophthalmic_vein_L",
+          "name": "Inferior ophthalmic vein",
+          "side": "L",
+          "material": "vein"
+        },
+        {
+          "id": "inferior_ophthalmic_vein_R",
+          "name": "Inferior ophthalmic vein",
+          "side": "R",
+          "material": "vein"
+        },
+        {
+          "id": "inferior_pancreaticoduodenal_vein",
+          "name": "Inferior pancreaticoduodenal vein",
+          "material": "vein"
+        },
+        {
+          "id": "inferior_rectal_vein_L",
+          "name": "Inferior rectal vein",
+          "side": "L",
+          "material": "vein"
+        },
+        {
+          "id": "inferior_rectal_vein_R",
+          "name": "Inferior rectal vein",
+          "side": "R",
+          "material": "vein"
+        },
+        {
+          "id": "inferior_vena_cava_a",
+          "name": "Inferior vena cava a",
+          "material": "vein"
+        },
+        {
+          "id": "inferior_vena_cava_b",
+          "name": "Inferior vena cava b",
+          "material": "vein"
+        },
+        {
+          "id": "internal_iliac_vein_L",
+          "name": "Internal iliac vein",
+          "side": "L",
+          "material": "vein"
+        },
+        {
+          "id": "internal_iliac_vein_R",
+          "name": "Internal iliac vein",
+          "side": "R",
+          "material": "vein"
+        },
+        {
+          "id": "internal_pudendal_vein_L",
+          "name": "Internal pudendal vein",
+          "side": "L",
+          "material": "vein"
+        },
+        {
+          "id": "internal_pudendal_vein_R",
+          "name": "Internal pudendal vein",
+          "side": "R",
+          "material": "vein"
+        },
+        {
+          "id": "left_anterior_descending_artery",
+          "name": "Left anterior descending artery",
+          "material": "artery"
+        },
+        {
+          "id": "left_branch_portal_vein",
+          "name": "Left branch of portal vein",
+          "material": "vein"
+        },
+        {
+          "id": "left_circumflex_artery",
+          "name": "Left circumflex artery",
+          "material": "artery"
+        },
+        {
+          "id": "left_colic_artery",
+          "name": "Left colic artery",
+          "material": "artery"
+        },
+        {
+          "id": "left_colic_vein",
+          "name": "Left colic vein",
+          "material": "vein"
+        },
+        {
+          "id": "left_common_carotid_artery_a",
+          "name": "Left common carotid artery a",
+          "material": "artery"
+        },
+        {
+          "id": "left_common_carotid_artery_b",
+          "name": "Left common carotid artery b",
+          "material": "artery"
+        },
+        {
+          "id": "left_common_iliac_vein",
+          "name": "Left common iliac vein",
+          "material": "vein"
+        },
+        {
+          "id": "left_coronary_artery",
+          "name": "Left coronary artery",
+          "material": "artery"
+        },
+        {
+          "id": "left_hepatic_artery",
+          "name": "Left hepatic artery",
+          "material": "artery"
+        },
+        {
+          "id": "left_hepatic_vein",
+          "name": "Left hepatic vein",
+          "material": "vein"
+        },
+        {
+          "id": "left_marginal_branch",
+          "name": "Left marginal branch",
+          "material": "artery"
+        },
+        {
+          "id": "left_marginal_vein",
+          "name": "Left marginal vein",
+          "material": "vein"
+        },
+        {
+          "id": "left_posterior_descending_branch_circumflex_branch_left_coronary_artery",
+          "name": "Left posterior descending branch of circumflex branch of left coronary artery",
+          "material": "artery"
+        },
+        {
+          "id": "left_renal_artery",
+          "name": "Left renal artery",
+          "material": "artery"
+        },
+        {
+          "id": "left_renal_vein",
+          "name": "Left renal vein",
+          "material": "vein"
+        },
+        {
+          "id": "left_subclavian_artery_a",
+          "name": "Left subclavian artery a",
+          "material": "artery"
+        },
+        {
+          "id": "left_subclavian_artery_b",
+          "name": "Left subclavian artery b",
+          "material": "artery"
+        },
+        {
+          "id": "left_uterine_artery",
+          "name": "Left uterine artery",
+          "material": "artery"
+        },
+        {
+          "id": "left_uterine_vein",
+          "name": "Left uterine vein",
+          "material": "vein"
+        },
+        {
+          "id": "long_posterior_ciliary_artery_L",
+          "name": "Long posterior ciliary artery",
+          "side": "L",
+          "material": "artery"
+        },
+        {
+          "id": "long_posterior_ciliary_artery_R",
+          "name": "Long posterior ciliary artery",
+          "side": "R",
+          "material": "artery"
+        },
+        {
+          "id": "marginal_artery_drummond",
+          "name": "Marginal artery of Drummond",
+          "material": "artery"
+        },
+        {
+          "id": "median_sacral_vein",
+          "name": "Median sacral vein",
+          "material": "vein"
+        },
+        {
+          "id": "middle_cardiac_vein",
+          "name": "Middle cardiac vein",
+          "material": "vein"
+        },
+        {
+          "id": "middle_colic_artery",
+          "name": "Middle colic artery",
+          "material": "artery"
+        },
+        {
+          "id": "middle_colic_vein",
+          "name": "Middle colic vein",
+          "material": "vein"
+        },
+        {
+          "id": "middle_hepatic_artery_branch_left_hepatic_artery",
+          "name": "Middle hepatic artery branch of left hepatic artery",
+          "material": "artery"
+        },
+        {
+          "id": "middle_hepatic_vein",
+          "name": "Middle hepatic vein",
+          "material": "vein"
+        },
+        {
+          "id": "middle_rectal_vein_L",
+          "name": "Middle rectal vein",
+          "side": "L",
+          "material": "vein"
+        },
+        {
+          "id": "middle_rectal_vein_R",
+          "name": "Middle rectal vein",
+          "side": "R",
+          "material": "vein"
+        },
+        {
+          "id": "oblique_vein_left_atrium",
+          "name": "Oblique vein of left atrium",
+          "material": "vein"
+        },
+        {
+          "id": "ophthalmic_vein_L",
+          "name": "Ophthalmic vein",
+          "side": "L",
+          "material": "vein"
+        },
+        {
+          "id": "ophthalmic_vein_R",
+          "name": "Ophthalmic vein",
+          "side": "R",
+          "material": "vein"
+        },
+        {
+          "id": "opthalmic_artery_L",
+          "name": "Opthalmic artery",
+          "side": "L",
+          "material": "artery"
+        },
+        {
+          "id": "opthalmic_artery_R",
+          "name": "Opthalmic artery",
+          "side": "R",
+          "material": "artery"
+        },
+        {
+          "id": "posterior_left_ventricular_branch",
+          "name": "Posterior left ventricular branch",
+          "material": "artery"
+        },
+        {
+          "id": "posterior_segmental_right_hepatic_artery",
+          "name": "Posterior segmental right hepatic artery",
+          "material": "artery"
+        },
+        {
+          "id": "posterior_vein_left_ventricle",
+          "name": "Posterior vein of left ventricle",
+          "material": "vein"
+        },
+        {
+          "id": "proper_hepatic_artery",
+          "name": "Proper hepatic artery",
+          "material": "artery"
+        },
+        {
+          "id": "pulmonary_artery_L",
+          "name": "Pulmonary artery",
+          "side": "L",
+          "material": "artery"
+        },
+        {
+          "id": "pulmonary_artery_R",
+          "name": "Pulmonary artery",
+          "side": "R",
+          "material": "artery"
+        },
+        {
+          "id": "pulmonary_trunk",
+          "name": "Pulmonary trunk",
+          "material": "lung"
+        },
+        {
+          "id": "pulmonary_vein_inf",
+          "name": "Pulmonary vein L inf",
+          "material": "vein"
+        },
+        {
+          "id": "pulmonary_vein_sup",
+          "name": "Pulmonary vein L sup",
+          "material": "vein"
+        },
+        {
+          "id": "pulmonary_vein_r_inf",
+          "name": "Pulmonary vein R inf",
+          "material": "vein"
+        },
+        {
+          "id": "pulmonary_vein_r_sup",
+          "name": "Pulmonary vein R sup",
+          "material": "vein"
+        },
+        {
+          "id": "renal_surface_spleen",
+          "name": "Renal surface of spleen",
+          "material": "artery"
+        },
+        {
+          "id": "right_branch_portal_vein",
+          "name": "Right branch of portal vein",
+          "material": "vein"
+        },
+        {
+          "id": "right_colic_artery",
+          "name": "Right colic artery",
+          "material": "artery"
+        },
+        {
+          "id": "right_colic_vein",
+          "name": "Right colic vein",
+          "material": "vein"
+        },
+        {
+          "id": "right_common_iliac_vein",
+          "name": "Right common iliac vein",
+          "material": "vein"
+        },
+        {
+          "id": "right_coronary_artery",
+          "name": "Right coronary artery",
+          "material": "artery"
+        },
+        {
+          "id": "right_hepatic_artery",
+          "name": "Right hepatic artery",
+          "material": "artery"
+        },
+        {
+          "id": "right_hepatic_vein",
+          "name": "Right hepatic vein",
+          "material": "vein"
+        },
+        {
+          "id": "right_marginal_artery",
+          "name": "Right marginal artery",
+          "material": "artery"
+        },
+        {
+          "id": "right_renal_artery",
+          "name": "Right renal artery",
+          "material": "artery"
+        },
+        {
+          "id": "right_renal_vein",
+          "name": "Right renal vein",
+          "material": "vein"
+        },
+        {
+          "id": "right_uterine_artery",
+          "name": "Right uterine artery",
+          "material": "artery"
+        },
+        {
+          "id": "right_uterine_vein",
+          "name": "Right uterine vein",
+          "material": "vein"
+        },
+        {
+          "id": "sigmoid_artery_a",
+          "name": "Sigmoid artery a",
+          "material": "artery"
+        },
+        {
+          "id": "sigmoid_artery_b",
+          "name": "Sigmoid artery b",
+          "material": "artery"
+        },
+        {
+          "id": "sigmoid_artery_c",
+          "name": "Sigmoid artery c",
+          "material": "artery"
+        },
+        {
+          "id": "sigmoid_vein_a",
+          "name": "Sigmoid vein a",
+          "material": "vein"
+        },
+        {
+          "id": "sigmoid_vein_b",
+          "name": "Sigmoid vein b",
+          "material": "vein"
+        },
+        {
+          "id": "sigmoid_vein_c",
+          "name": "Sigmoid vein c",
+          "material": "vein"
+        },
+        {
+          "id": "small_cardiac_vein",
+          "name": "Small cardiac vein",
+          "material": "vein"
+        },
+        {
+          "id": "splenic_artery",
+          "name": "Splenic artery",
+          "material": "artery"
+        },
+        {
+          "id": "splenic_vein",
+          "name": "Splenic vein",
+          "material": "vein"
+        },
+        {
+          "id": "superior_mesenteric_artery",
+          "name": "Superior mesenteric artery",
+          "material": "artery"
+        },
+        {
+          "id": "superior_mesenteric_vein",
+          "name": "Superior mesenteric vein",
+          "material": "vein"
+        },
+        {
+          "id": "superior_ophthalmic_vein_L",
+          "name": "Superior ophthalmic vein",
+          "side": "L",
+          "material": "vein"
+        },
+        {
+          "id": "superior_ophthalmic_vein_R",
+          "name": "Superior ophthalmic vein",
+          "side": "R",
+          "material": "vein"
+        },
+        {
+          "id": "superior_rectal_artery",
+          "name": "Superior rectal artery",
+          "material": "artery"
+        },
+        {
+          "id": "superior_rectal_vein",
+          "name": "Superior rectal vein",
+          "material": "vein"
+        },
+        {
+          "id": "superior_vena_cava",
+          "name": "Superior vena cava",
+          "material": "vein"
+        },
+        {
+          "id": "thymus_lobe_L",
+          "name": "Thymus lobe",
+          "side": "L",
+          "material": "lymph"
+        },
+        {
+          "id": "thymus_lobe_R",
+          "name": "Thymus lobe",
+          "side": "R",
+          "material": "lymph"
+        }
+      ]
+    },
+    {
+      "id": "macro-female.viscera",
+      "scale": "macro",
+      "body": "female",
+      "kind": "system",
+      "system": "viscera",
+      "layer": "viscera",
+      "label": "Viscères",
+      "source": "hra-female",
+      "author": "Kristen Browne, Heidi Schlehlein (HuBMAP, NIH)",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://humanatlas.io/3d-reference-library",
+      "attribution": "Corps féminin : Kristen Browne, Heidi Schlehlein. 2023. 3D Reference Organ Set for Female, v1.5. HuBMAP Human Reference Atlas, https://doi.org/10.48539/HBM352.BTSQ.586, CC BY 4.0. Segmenté à partir de la Visible Human Female (National Library of Medicine). Modifié pour l'Homme (décimation, renommage, matériaux).",
+      "credits": [],
+      "compression": "draco",
+      "transform": {
+        "scale": 1.0,
+        "position": [
+          0.005841,
+          0.794761,
+          0.057976
+        ]
+      },
+      "bounds": {
+        "min": [
+          -0.1443,
+          0.7427,
+          -0.1027
+        ],
+        "max": [
+          0.1446,
+          1.4956,
+          0.1473
+        ]
+      },
+      "lods": [
+        {
+          "level": 0,
+          "ratio": 1.0,
+          "path": "assets/macro-female/viscera/viscera_lod0.glb",
+          "bytes": 5102856,
+          "triangles": 1948944
+        },
+        {
+          "level": 1,
+          "ratio": 0.35,
+          "path": "assets/macro-female/viscera/viscera_lod1.glb",
+          "bytes": 2510888,
+          "triangles": 684952
+        },
+        {
+          "level": 2,
+          "ratio": 0.1,
+          "path": "assets/macro-female/viscera/viscera_lod2.glb",
+          "bytes": 1076120,
+          "triangles": 198914
+        }
+      ],
+      "structures": [
+        {
+          "id": "abdominal_ostium_uterine_tube",
+          "name": "Abdominal ostium of uterine tube",
+          "organ": "uterus",
+          "material": "organ"
+        },
+        {
+          "id": "ampulla_uterine_tube_L",
+          "name": "Ampulla of uterine tube",
+          "side": "L",
+          "material": "organ"
+        },
+        {
+          "id": "ampulla_uterine_tube_R",
+          "name": "Ampulla of uterine tube",
+          "side": "R",
+          "material": "organ"
+        },
+        {
+          "id": "anterior_wall_uterus",
+          "name": "Anterior wall of uterus",
+          "organ": "uterus",
+          "material": "organ"
+        },
+        {
+          "id": "aortic_valve",
+          "name": "Aortic valve",
+          "organ": "heart",
+          "material": "heart"
+        },
+        {
+          "id": "areola_L",
+          "name": "Areola",
+          "side": "L",
+          "organ": "breasts",
+          "material": "gland"
+        },
+        {
+          "id": "areola_R",
+          "name": "Areola",
+          "side": "R",
+          "organ": "breasts",
+          "material": "gland"
+        },
+        {
+          "id": "areolar_tubercles_L",
+          "name": "Areolar tubercles",
+          "side": "L",
+          "organ": "breasts",
+          "material": "gland"
+        },
+        {
+          "id": "areolar_tubercles_R",
+          "name": "Areolar tubercles",
+          "side": "R",
+          "organ": "breasts",
+          "material": "gland"
+        },
+        {
+          "id": "arytenoid_cartilage_L",
+          "name": "Arytenoid cartilage",
+          "side": "L",
+          "material": "cartilage"
+        },
+        {
+          "id": "arytenoid_cartilage_R",
+          "name": "Arytenoid cartilage",
+          "side": "R",
+          "material": "cartilage"
+        },
+        {
+          "id": "ascending_colon",
+          "name": "Ascending colon",
+          "organ": "intestines",
+          "material": "intestine"
+        },
+        {
+          "id": "bare_area_liver",
+          "name": "Bare area of liver",
+          "organ": "liver",
+          "material": "liver"
+        },
+        {
+          "id": "body_pancreas",
+          "name": "Body of pancreas",
+          "material": "organ"
+        },
+        {
+          "id": "body_uterus",
+          "name": "Body of uterus",
+          "organ": "uterus",
+          "material": "organ"
+        },
+        {
+          "id": "broad_ligament",
+          "name": "Broad ligament",
+          "material": "tendon"
+        },
+        {
+          "id": "caecum",
+          "name": "Caecum",
+          "organ": "intestines",
+          "material": "intestine"
+        },
+        {
+          "id": "capsule_liver",
+          "name": "Capsule of the liver",
+          "organ": "liver",
+          "material": "liver"
+        },
+        {
+          "id": "carina",
+          "name": "Carina",
+          "material": "organ"
+        },
+        {
+          "id": "cartilage_lobar_bronchus_L",
+          "name": "Cartilage of lobar bronchus",
+          "side": "L",
+          "material": "cartilage"
+        },
+        {
+          "id": "cartilage_lobar_bronchus_R",
+          "name": "Cartilage of lobar bronchus",
+          "side": "R",
+          "material": "cartilage"
+        },
+        {
+          "id": "cartilage_main_bronchus_L",
+          "name": "Cartilage of main bronchus",
+          "side": "L",
+          "material": "cartilage"
+        },
+        {
+          "id": "cartilage_main_bronchus_R",
+          "name": "Cartilage of main bronchus",
+          "side": "R",
+          "material": "cartilage"
+        },
+        {
+          "id": "cartilage_tertiary_bronchus_L",
+          "name": "Cartilage of tertiary bronchus",
+          "side": "L",
+          "material": "cartilage"
+        },
+        {
+          "id": "cartilage_tertiary_bronchus_R",
+          "name": "Cartilage of tertiary bronchus",
+          "side": "R",
+          "material": "cartilage"
+        },
+        {
+          "id": "caudate_lobe",
+          "name": "Caudate lobe",
+          "organ": "liver",
+          "material": "liver"
+        },
+        {
+          "id": "cervicovaginal_junction",
+          "name": "Cervicovaginal junction",
+          "material": "organ"
+        },
+        {
+          "id": "cervix",
+          "name": "Cervix",
+          "organ": "uterus",
+          "material": "organ"
+        },
+        {
+          "id": "colic_impression_liver",
+          "name": "Colic impression of liver",
+          "organ": "liver",
+          "material": "liver"
+        },
+        {
+          "id": "common_bile_duct",
+          "name": "Common bile duct",
+          "material": "organ"
+        },
+        {
+          "id": "common_hepatic_duct",
+          "name": "Common hepatic duct",
+          "material": "organ"
+        },
+        {
+          "id": "corniculate_cartilage_L",
+          "name": "Corniculate cartilage",
+          "side": "L",
+          "material": "cartilage"
+        },
+        {
+          "id": "corniculate_cartilage_R",
+          "name": "Corniculate cartilage",
+          "side": "R",
+          "material": "cartilage"
+        },
+        {
+          "id": "cornua",
+          "name": "Cornua",
+          "organ": "uterus",
+          "material": "organ"
+        },
+        {
+          "id": "coronary_ligament_liver",
+          "name": "Coronary ligament of liver",
+          "organ": "liver",
+          "material": "tendon"
+        },
+        {
+          "id": "cricoid_cartilage",
+          "name": "Cricoid cartilage",
+          "material": "cartilage"
+        },
+        {
+          "id": "cystic_duct",
+          "name": "Cystic duct",
+          "material": "organ"
+        },
+        {
+          "id": "descending_colon",
+          "name": "Descending colon",
+          "organ": "intestines",
+          "material": "intestine"
+        },
+        {
+          "id": "diaphragmatic_surface_liver",
+          "name": "Diaphragmatic surface of liver",
+          "organ": "liver",
+          "material": "liver"
+        },
+        {
+          "id": "dorsal_pancreatic_duct",
+          "name": "Dorsal pancreatic duct",
+          "material": "organ"
+        },
+        {
+          "id": "duodenal_ampulla",
+          "name": "Duodenal ampulla",
+          "organ": "intestines",
+          "material": "intestine"
+        },
+        {
+          "id": "duodenal_impression_liver",
+          "name": "Duodenal impression of liver",
+          "organ": "liver",
+          "material": "liver"
+        },
+        {
+          "id": "duodenum_ascending",
+          "name": "Duodenum ascending",
+          "organ": "intestines",
+          "material": "intestine"
+        },
+        {
+          "id": "duodenum_descending",
+          "name": "Duodenum descending",
+          "organ": "intestines",
+          "material": "intestine"
+        },
+        {
+          "id": "duodenum_horizontal",
+          "name": "Duodenum horizontal",
+          "organ": "intestines",
+          "material": "intestine"
+        },
+        {
+          "id": "duodenum_superior",
+          "name": "Duodenum superior",
+          "organ": "intestines",
+          "material": "intestine"
+        },
+        {
+          "id": "epiglotic_cartilage",
+          "name": "Epiglotic cartilage",
+          "material": "cartilage"
+        },
+        {
+          "id": "esophageal_impression_liver",
+          "name": "Esophageal impression of liver",
+          "organ": "liver",
+          "material": "liver"
+        },
+        {
+          "id": "external_cervical_os",
+          "name": "External cervical os",
+          "organ": "uterus",
+          "material": "organ"
+        },
+        {
+          "id": "falciform_ligament",
+          "name": "Falciform ligament",
+          "organ": "liver",
+          "material": "tendon"
+        },
+        {
+          "id": "fat_L",
+          "name": "Fat",
+          "side": "L",
+          "organ": "breasts",
+          "material": "gland"
+        },
+        {
+          "id": "fat_R",
+          "name": "Fat",
+          "side": "R",
+          "organ": "breasts",
+          "material": "gland"
+        },
+        {
+          "id": "fibria_uterine_tube_L",
+          "name": "Fibria of uterine tube",
+          "side": "L",
+          "material": "organ"
+        },
+        {
+          "id": "fibria_uterine_tube_R",
+          "name": "Fibria of uterine tube",
+          "side": "R",
+          "material": "organ"
+        },
+        {
+          "id": "fundus_urinary_bladder_base",
+          "name": "Fundus of urinary bladder base",
+          "material": "organ"
+        },
+        {
+          "id": "fundus_urinary_bladder_dome",
+          "name": "Fundus of urinary bladder dome",
+          "material": "organ"
+        },
+        {
+          "id": "fundus_uterus",
+          "name": "Fundus of uterus",
+          "organ": "uterus",
+          "material": "organ"
+        },
+        {
+          "id": "gallbladder",
+          "name": "Gallbladder",
+          "material": "organ"
+        },
+        {
+          "id": "gastric_impression_liver",
+          "name": "Gastric impression of liver",
+          "organ": "liver",
+          "material": "liver"
+        },
+        {
+          "id": "head_pancreas",
+          "name": "Head of pancreas",
+          "material": "organ"
+        },
+        {
+          "id": "hepataduodenal_ligament",
+          "name": "Hepataduodenal ligament",
+          "organ": "liver",
+          "material": "tendon"
+        },
+        {
+          "id": "hepatic_flexure_colon",
+          "name": "Hepatic flexure of colon",
+          "organ": "intestines",
+          "material": "intestine"
+        },
+        {
+          "id": "hepatopancreatic_ampulla",
+          "name": "Hepatopancreatic ampulla",
+          "material": "organ"
+        },
+        {
+          "id": "hilum_L",
+          "name": "Hilum",
+          "side": "L",
+          "organ": "lungs",
+          "material": "lung"
+        },
+        {
+          "id": "hilum_R",
+          "name": "Hilum",
+          "side": "R",
+          "organ": "lungs",
+          "material": "lung"
+        },
+        {
+          "id": "hilum_lower_L",
+          "name": "Hilum lower",
+          "side": "L",
+          "organ": "lungs",
+          "material": "lung"
+        },
+        {
+          "id": "hilum_lower_R",
+          "name": "Hilum lower",
+          "side": "R",
+          "organ": "lungs",
+          "material": "lung"
+        },
+        {
+          "id": "hilum_middle_R",
+          "name": "Hilum middle",
+          "side": "R",
+          "organ": "lungs",
+          "material": "lung"
+        },
+        {
+          "id": "hilum_kidney_L",
+          "name": "Hilum of kidney",
+          "side": "L",
+          "material": "organ"
+        },
+        {
+          "id": "hilum_kidney_R",
+          "name": "Hilum of kidney",
+          "side": "R",
+          "material": "organ"
+        },
+        {
+          "id": "hilum_upper_L",
+          "name": "Hilum upper",
+          "side": "L",
+          "organ": "lungs",
+          "material": "lung"
+        },
+        {
+          "id": "hilum_upper_R",
+          "name": "Hilum upper",
+          "side": "R",
+          "organ": "lungs",
+          "material": "lung"
+        },
+        {
+          "id": "ileocecal_valve",
+          "name": "Ileocecal valve",
+          "organ": "intestines",
+          "material": "intestine"
+        },
+        {
+          "id": "ileum",
+          "name": "Ileum",
+          "organ": "intestines",
+          "material": "intestine"
+        },
+        {
+          "id": "ileum_terminal",
+          "name": "Ileum terminal",
+          "organ": "intestines",
+          "material": "intestine"
+        },
+        {
+          "id": "internal_cervical_os",
+          "name": "Internal cervical os",
+          "organ": "uterus",
+          "material": "organ"
+        },
+        {
+          "id": "interventricular_septum",
+          "name": "Interventricular septum",
+          "organ": "heart",
+          "material": "heart"
+        },
+        {
+          "id": "isthmus_fallopian_tube_L",
+          "name": "Isthmus of fallopian tube",
+          "side": "L",
+          "material": "organ"
+        },
+        {
+          "id": "isthmus_fallopian_tube_R",
+          "name": "Isthmus of fallopian tube",
+          "side": "R",
+          "material": "organ"
+        },
+        {
+          "id": "jejenum",
+          "name": "Jejenum",
+          "organ": "intestines",
+          "material": "intestine"
+        },
+        {
+          "id": "kidney_capsule_L",
+          "name": "Kidney capsule",
+          "side": "L",
+          "material": "organ"
+        },
+        {
+          "id": "kidney_capsule_R",
+          "name": "Kidney capsule",
+          "side": "R",
+          "material": "organ"
+        },
+        {
+          "id": "left_anterior_basal_bronchopulmonary_segment",
+          "name": "Left anterior basal bronchopulmonary segment",
+          "organ": "lungs",
+          "material": "lung"
+        },
+        {
+          "id": "left_anterior_basal_bronchus",
+          "name": "Left anterior basal bronchus",
+          "material": "organ"
+        },
+        {
+          "id": "left_anterior_bronchopulmonary_segment",
+          "name": "Left anterior bronchopulmonary segment",
+          "organ": "lungs",
+          "material": "lung"
+        },
+        {
+          "id": "left_anterior_bronchus",
+          "name": "Left anterior bronchus",
+          "material": "organ"
+        },
+        {
+          "id": "left_anterolateral_segment",
+          "name": "Left anterolateral segment",
+          "organ": "liver",
+          "material": "liver"
+        },
+        {
+          "id": "left_apical_bronchopulmonary_segment",
+          "name": "Left apical bronchopulmonary segment",
+          "organ": "lungs",
+          "material": "lung"
+        },
+        {
+          "id": "left_apical_bronchus",
+          "name": "Left apical bronchus",
+          "material": "organ"
+        },
+        {
+          "id": "heart_left_atrium",
+          "name": "Left cardiac atrium",
+          "organ": "heart",
+          "material": "heart"
+        },
+        {
+          "id": "left_cardinal_ligament_uterus",
+          "name": "Left cardinal ligament of uterus",
+          "material": "tendon"
+        },
+        {
+          "id": "left_hepatic_duct",
+          "name": "Left hepatic duct",
+          "material": "organ"
+        },
+        {
+          "id": "left_inferior_lobar_bronchus",
+          "name": "Left inferior lobar bronchus",
+          "material": "organ"
+        },
+        {
+          "id": "left_inferomedial_segment",
+          "name": "Left inferomedial segment",
+          "organ": "liver",
+          "material": "liver"
+        },
+        {
+          "id": "left_lateral_basal_bronchopulmonary_segment",
+          "name": "Left lateral basal bronchopulmonary segment",
+          "organ": "lungs",
+          "material": "lung"
+        },
+        {
+          "id": "left_lateral_basal_bronchus",
+          "name": "Left lateral basal bronchus",
+          "material": "organ"
+        },
+        {
+          "id": "left_lingula_inferior_bronchi",
+          "name": "Left lingula inferior bronchi",
+          "material": "organ"
+        },
+        {
+          "id": "left_lingula_superior_bronchus",
+          "name": "Left lingula superior bronchus",
+          "material": "organ"
+        },
+        {
+          "id": "left_main_bronchus",
+          "name": "Left main bronchus",
+          "material": "organ"
+        },
+        {
+          "id": "left_medial_basal_bronchopulmonary_segment",
+          "name": "Left medial basal bronchopulmonary segment",
+          "organ": "lungs",
+          "material": "lung"
+        },
+        {
+          "id": "left_medial_basal_bronchus",
+          "name": "Left medial basal bronchus",
+          "material": "organ"
+        },
+        {
+          "id": "left_ovary",
+          "name": "Left ovary",
+          "organ": "ovaries",
+          "material": "organ"
+        },
+        {
+          "id": "left_posterior_basal_bronchopulmonary_segment",
+          "name": "Left posterior basal bronchopulmonary segment",
+          "organ": "lungs",
+          "material": "lung"
+        },
+        {
+          "id": "left_posterior_basal_bronchus",
+          "name": "Left posterior basal bronchus",
+          "material": "organ"
+        },
+        {
+          "id": "left_posterior_bronchopulmonary_segment",
+          "name": "Left posterior bronchopulmonary segment",
+          "organ": "lungs",
+          "material": "lung"
+        },
+        {
+          "id": "left_posterior_bronchus",
+          "name": "Left posterior bronchus",
+          "material": "organ"
+        },
+        {
+          "id": "left_round_ligament_uterus",
+          "name": "Left round ligament of uterus",
+          "material": "tendon"
+        },
+        {
+          "id": "left_superior_bronchopulmonary_segment",
+          "name": "Left superior bronchopulmonary segment",
+          "organ": "lungs",
+          "material": "lung"
+        },
+        {
+          "id": "left_superior_bronchus",
+          "name": "Left superior bronchus",
+          "material": "organ"
+        },
+        {
+          "id": "left_superior_lobar_bronchus",
+          "name": "Left superior lobar bronchus",
+          "material": "organ"
+        },
+        {
+          "id": "left_superomedial_segment",
+          "name": "Left superomedial segment",
+          "organ": "liver",
+          "material": "liver"
+        },
+        {
+          "id": "left_superomedial_segment1",
+          "name": "Left superomedial segment1",
+          "organ": "liver",
+          "material": "liver"
+        },
+        {
+          "id": "left_ureter",
+          "name": "Left ureter",
+          "material": "organ"
+        },
+        {
+          "id": "left_uterosacral_ligament",
+          "name": "Left uterosacral ligament",
+          "material": "tendon"
+        },
+        {
+          "id": "heart_left_ventricle",
+          "name": "Left ventricle",
+          "organ": "heart",
+          "material": "heart"
+        },
+        {
+          "id": "ligamentum_venosum",
+          "name": "Ligamentum venosum",
+          "organ": "liver",
+          "material": "tendon"
+        },
+        {
+          "id": "lingula_inferior_bronchopulmonary_segment",
+          "name": "Lingula inferior bronchopulmonary segment",
+          "organ": "lungs",
+          "material": "lung"
+        },
+        {
+          "id": "lingula_superior_bronchopulmonary_segment",
+          "name": "Lingula superior bronchopulmonary segment",
+          "organ": "lungs",
+          "material": "lung"
+        },
+        {
+          "id": "lower_uterine_segment",
+          "name": "Lower uterine segment",
+          "organ": "uterus",
+          "material": "organ"
+        },
+        {
+          "id": "main_lactiferous_ducts_L",
+          "name": "Main lactiferous ducts",
+          "side": "L",
+          "organ": "breasts",
+          "material": "gland"
+        },
+        {
+          "id": "main_lactiferous_ducts_R",
+          "name": "Main lactiferous ducts",
+          "side": "R",
+          "organ": "breasts",
+          "material": "gland"
+        },
+        {
+          "id": "main_lactiferous_sinuses_L",
+          "name": "Main lactiferous sinuses",
+          "side": "L",
+          "organ": "breasts",
+          "material": "gland"
+        },
+        {
+          "id": "main_lactiferous_sinuses_R",
+          "name": "Main lactiferous sinuses",
+          "side": "R",
+          "organ": "breasts",
+          "material": "gland"
+        },
+        {
+          "id": "major_calyx_a",
+          "name": "Major calyx L a",
+          "material": "organ"
+        },
+        {
+          "id": "major_calyx_b",
+          "name": "Major calyx L b",
+          "material": "organ"
+        },
+        {
+          "id": "major_calyx_c",
+          "name": "Major calyx L c",
+          "material": "organ"
+        },
+        {
+          "id": "major_calyx",
+          "name": "Major calyx L d",
+          "material": "organ"
+        },
+        {
+          "id": "major_calyx_r_a",
+          "name": "Major calyx R a",
+          "material": "organ"
+        },
+        {
+          "id": "major_calyx_r_b",
+          "name": "Major calyx R b",
+          "material": "organ"
+        },
+        {
+          "id": "major_calyx_r_c",
+          "name": "Major calyx R c",
+          "material": "organ"
+        },
+        {
+          "id": "mammary_lobes_L",
+          "name": "Mammary lobes",
+          "side": "L",
+          "organ": "breasts",
+          "material": "gland"
+        },
+        {
+          "id": "mammary_lobes_R",
+          "name": "Mammary lobes",
+          "side": "R",
+          "organ": "breasts",
+          "material": "gland"
+        },
+        {
+          "id": "mesosalpinx_L",
+          "name": "Mesosalpinx",
+          "side": "L",
+          "material": "organ"
+        },
+        {
+          "id": "mesosalpinx_R",
+          "name": "Mesosalpinx",
+          "side": "R",
+          "material": "organ"
+        },
+        {
+          "id": "mesovarium_L",
+          "name": "Mesovarium",
+          "side": "L",
+          "material": "organ"
+        },
+        {
+          "id": "mesovarium_R",
+          "name": "Mesovarium",
+          "side": "R",
+          "material": "organ"
+        },
+        {
+          "id": "minor_calyx_a",
+          "name": "Minor calyx L a",
+          "material": "organ"
+        },
+        {
+          "id": "minor_calyx_b",
+          "name": "Minor calyx L b",
+          "material": "organ"
+        },
+        {
+          "id": "minor_calyx_c",
+          "name": "Minor calyx L c",
+          "material": "organ"
+        },
+        {
+          "id": "minor_calyx",
+          "name": "Minor calyx L d",
+          "material": "organ"
+        },
+        {
+          "id": "minor_calyx_e",
+          "name": "Minor calyx L e",
+          "material": "organ"
+        },
+        {
+          "id": "minor_calyx_f",
+          "name": "Minor calyx L f",
+          "material": "organ"
+        },
+        {
+          "id": "minor_calyx_g",
+          "name": "Minor calyx L g",
+          "material": "organ"
+        },
+        {
+          "id": "minor_calyx_h",
+          "name": "Minor calyx L h",
+          "material": "organ"
+        },
+        {
+          "id": "minor_calyx_i",
+          "name": "Minor calyx L i",
+          "material": "organ"
+        },
+        {
+          "id": "minor_calyx_j",
+          "name": "Minor calyx L j",
+          "material": "organ"
+        },
+        {
+          "id": "minor_calyx_r_a",
+          "name": "Minor calyx R a",
+          "material": "organ"
+        },
+        {
+          "id": "minor_calyx_r_b",
+          "name": "Minor calyx R b",
+          "material": "organ"
+        },
+        {
+          "id": "minor_calyx_r_c",
+          "name": "Minor calyx R c",
+          "material": "organ"
+        },
+        {
+          "id": "minor_calyx_r",
+          "name": "Minor calyx R d",
+          "material": "organ"
+        },
+        {
+          "id": "minor_calyx_r_e",
+          "name": "Minor calyx R e",
+          "material": "organ"
+        },
+        {
+          "id": "minor_calyx_r_f",
+          "name": "Minor calyx R f",
+          "material": "organ"
+        },
+        {
+          "id": "minor_calyx_r_g",
+          "name": "Minor calyx R g",
+          "material": "organ"
+        },
+        {
+          "id": "minor_calyx_r_h",
+          "name": "Minor calyx R h",
+          "material": "organ"
+        },
+        {
+          "id": "minor_calyx_r_i",
+          "name": "Minor calyx R i",
+          "material": "organ"
+        },
+        {
+          "id": "minor_calyx_r_j",
+          "name": "Minor calyx R j",
+          "material": "organ"
+        },
+        {
+          "id": "mitral_valve",
+          "name": "Mitral valve",
+          "organ": "heart",
+          "material": "heart"
+        },
+        {
+          "id": "neck_pancreas",
+          "name": "Neck of pancreas",
+          "material": "organ"
+        },
+        {
+          "id": "nipple_L",
+          "name": "Nipple",
+          "side": "L",
+          "organ": "breasts",
+          "material": "gland"
+        },
+        {
+          "id": "nipple_R",
+          "name": "Nipple",
+          "side": "R",
+          "organ": "breasts",
+          "material": "gland"
+        },
+        {
+          "id": "outer_cortex_kidney_L",
+          "name": "Outer cortex of kidney",
+          "side": "L",
+          "material": "organ"
+        },
+        {
+          "id": "outer_cortex_kidney_R",
+          "name": "Outer cortex of kidney",
+          "side": "R",
+          "material": "organ"
+        },
+        {
+          "id": "ovarian_ligament_L",
+          "name": "Ovarian ligament",
+          "side": "L",
+          "material": "tendon"
+        },
+        {
+          "id": "ovarian_ligament_R",
+          "name": "Ovarian ligament",
+          "side": "R",
+          "material": "tendon"
+        },
+        {
+          "id": "palatine_tonsil_L",
+          "name": "Palatine tonsil",
+          "side": "L",
+          "material": "lymph"
+        },
+        {
+          "id": "palatine_tonsil_R",
+          "name": "Palatine tonsil",
+          "side": "R",
+          "material": "lymph"
+        },
+        {
+          "id": "papillary_muscle_heart_ant",
+          "name": "Papillary muscle of heart ant",
+          "organ": "heart",
+          "material": "heart"
+        },
+        {
+          "id": "papillary_muscle_heart_antlat",
+          "name": "Papillary muscle of heart antlat",
+          "organ": "heart",
+          "material": "heart"
+        },
+        {
+          "id": "papillary_muscle_heart_med",
+          "name": "Papillary muscle of heart med",
+          "organ": "heart",
+          "material": "heart"
+        },
+        {
+          "id": "papillary_muscle_heart_pos",
+          "name": "Papillary muscle of heart pos",
+          "organ": "heart",
+          "material": "heart"
+        },
+        {
+          "id": "papillary_muscle_heart_posmed",
+          "name": "Papillary muscle of heart posmed",
+          "organ": "heart",
+          "material": "heart"
+        },
+        {
+          "id": "porta_hepatis",
+          "name": "Porta hepatis",
+          "organ": "liver",
+          "material": "liver"
+        },
+        {
+          "id": "posterior_wall_uterus",
+          "name": "Posterior wall of uterus",
+          "organ": "uterus",
+          "material": "organ"
+        },
+        {
+          "id": "pulmonary_valve",
+          "name": "Pulmonary valve",
+          "organ": "heart",
+          "material": "lung"
+        },
+        {
+          "id": "quadrate_lobe",
+          "name": "Quadrate lobe",
+          "organ": "liver",
+          "material": "liver"
+        },
+        {
+          "id": "rectum",
+          "name": "Rectum",
+          "organ": "intestines",
+          "material": "intestine"
+        },
+        {
+          "id": "renal_column_L",
+          "name": "Renal column",
+          "side": "L",
+          "material": "organ"
+        },
+        {
+          "id": "renal_column_R",
+          "name": "Renal column",
+          "side": "R",
+          "material": "organ"
+        },
+        {
+          "id": "renal_impression_liver",
+          "name": "Renal impression of liver",
+          "organ": "liver",
+          "material": "liver"
+        },
+        {
+          "id": "renal_papilla_a",
+          "name": "Renal papilla L a",
+          "material": "organ"
+        },
+        {
+          "id": "renal_papilla_b",
+          "name": "Renal papilla L b",
+          "material": "organ"
+        },
+        {
+          "id": "renal_papilla_c",
+          "name": "Renal papilla L c",
+          "material": "organ"
+        },
+        {
+          "id": "renal_papilla",
+          "name": "Renal papilla L d",
+          "material": "organ"
+        },
+        {
+          "id": "renal_papilla_e",
+          "name": "Renal papilla L e",
+          "material": "organ"
+        },
+        {
+          "id": "renal_papilla_f",
+          "name": "Renal papilla L f",
+          "material": "organ"
+        },
+        {
+          "id": "renal_papilla_g",
+          "name": "Renal papilla L g",
+          "material": "organ"
+        },
+        {
+          "id": "renal_papilla_h",
+          "name": "Renal papilla L h",
+          "material": "organ"
+        },
+        {
+          "id": "renal_papilla_i",
+          "name": "Renal papilla L i",
+          "material": "organ"
+        },
+        {
+          "id": "renal_papilla_j",
+          "name": "Renal papilla L j",
+          "material": "organ"
+        },
+        {
+          "id": "renal_papilla_k",
+          "name": "Renal papilla L k",
+          "material": "organ"
+        },
+        {
+          "id": "renal_papilla_r_a",
+          "name": "Renal papilla R a",
+          "material": "organ"
+        },
+        {
+          "id": "renal_papilla_r_b",
+          "name": "Renal papilla R b",
+          "material": "organ"
+        },
+        {
+          "id": "renal_papilla_r_c",
+          "name": "Renal papilla R c",
+          "material": "organ"
+        },
+        {
+          "id": "renal_papilla_r",
+          "name": "Renal papilla R d",
+          "material": "organ"
+        },
+        {
+          "id": "renal_papilla_r_e",
+          "name": "Renal papilla R e",
+          "material": "organ"
+        },
+        {
+          "id": "renal_papilla_r_f",
+          "name": "Renal papilla R f",
+          "material": "organ"
+        },
+        {
+          "id": "renal_papilla_r_g",
+          "name": "Renal papilla R g",
+          "material": "organ"
+        },
+        {
+          "id": "renal_papilla_r_h",
+          "name": "Renal papilla R h",
+          "material": "organ"
+        },
+        {
+          "id": "renal_papilla_r_i",
+          "name": "Renal papilla R i",
+          "material": "organ"
+        },
+        {
+          "id": "renal_papilla_r_j",
+          "name": "Renal papilla R j",
+          "material": "organ"
+        },
+        {
+          "id": "renal_pelvis_L",
+          "name": "Renal pelvis",
+          "side": "L",
+          "material": "organ"
+        },
+        {
+          "id": "renal_pelvis_R",
+          "name": "Renal pelvis",
+          "side": "R",
+          "material": "organ"
+        },
+        {
+          "id": "renal_pyramid_a",
+          "name": "Renal pyramid L a",
+          "material": "organ"
+        },
+        {
+          "id": "renal_pyramid_b",
+          "name": "Renal pyramid L b",
+          "material": "organ"
+        },
+        {
+          "id": "renal_pyramid_c",
+          "name": "Renal pyramid L c",
+          "material": "organ"
+        },
+        {
+          "id": "renal_pyramid",
+          "name": "Renal pyramid L d",
+          "material": "organ"
+        },
+        {
+          "id": "renal_pyramid_e",
+          "name": "Renal pyramid L e",
+          "material": "organ"
+        },
+        {
+          "id": "renal_pyramid_f",
+          "name": "Renal pyramid L f",
+          "material": "organ"
+        },
+        {
+          "id": "renal_pyramid_g",
+          "name": "Renal pyramid L g",
+          "material": "organ"
+        },
+        {
+          "id": "renal_pyramid_h",
+          "name": "Renal pyramid L h",
+          "material": "organ"
+        },
+        {
+          "id": "renal_pyramid_i",
+          "name": "Renal pyramid L i",
+          "material": "organ"
+        },
+        {
+          "id": "renal_pyramid_j",
+          "name": "Renal pyramid L j",
+          "material": "organ"
+        },
+        {
+          "id": "renal_pyramid_k",
+          "name": "Renal pyramid L k",
+          "material": "organ"
+        },
+        {
+          "id": "renal_pyramid_r_a",
+          "name": "Renal pyramid R a",
+          "material": "organ"
+        },
+        {
+          "id": "renal_pyramid_r_b",
+          "name": "Renal pyramid R b",
+          "material": "organ"
+        },
+        {
+          "id": "renal_pyramid_r_c",
+          "name": "Renal pyramid R c",
+          "material": "organ"
+        },
+        {
+          "id": "renal_pyramid_r",
+          "name": "Renal pyramid R d",
+          "material": "organ"
+        },
+        {
+          "id": "renal_pyramid_r_e",
+          "name": "Renal pyramid R e",
+          "material": "organ"
+        },
+        {
+          "id": "renal_pyramid_r_f",
+          "name": "Renal pyramid R f",
+          "material": "organ"
+        },
+        {
+          "id": "renal_pyramid_r_g",
+          "name": "Renal pyramid R g",
+          "material": "organ"
+        },
+        {
+          "id": "renal_pyramid_r_h",
+          "name": "Renal pyramid R h",
+          "material": "organ"
+        },
+        {
+          "id": "renal_pyramid_r_i",
+          "name": "Renal pyramid R i",
+          "material": "organ"
+        },
+        {
+          "id": "renal_pyramid_r_j",
+          "name": "Renal pyramid R j",
+          "material": "organ"
+        },
+        {
+          "id": "right_anterior_basal_bronchopulmonary_segment",
+          "name": "Right anterior basal bronchopulmonary segment",
+          "organ": "lungs",
+          "material": "lung"
+        },
+        {
+          "id": "right_anterior_basal_bronchus",
+          "name": "Right anterior basal bronchus",
+          "material": "organ"
+        },
+        {
+          "id": "right_anterior_bronchopulmonary_segm",
+          "name": "Right anterior bronchopulmonary segm",
+          "organ": "lungs",
+          "material": "lung"
+        },
+        {
+          "id": "right_anterior_bronchus",
+          "name": "Right anterior bronchus",
+          "material": "organ"
+        },
+        {
+          "id": "right_anteroinferior_segment",
+          "name": "Right anteroinferior segment",
+          "organ": "liver",
+          "material": "liver"
+        },
+        {
+          "id": "right_anterosuperior_segment",
+          "name": "Right anterosuperior segment",
+          "organ": "liver",
+          "material": "liver"
+        },
+        {
+          "id": "right_apical_bronchopulmonary_segment",
+          "name": "Right apical bronchopulmonary segment",
+          "organ": "lungs",
+          "material": "lung"
+        },
+        {
+          "id": "right_apical_bronchus",
+          "name": "Right apical bronchus",
+          "material": "organ"
+        },
+        {
+          "id": "heart_right_atrium",
+          "name": "Right cardiac atrium",
+          "organ": "heart",
+          "material": "heart"
+        },
+        {
+          "id": "right_cardinal_ligament_uterus",
+          "name": "Right cardinal ligament of uterus",
+          "material": "tendon"
+        },
+        {
+          "id": "right_hepatic_duct",
+          "name": "Right hepatic duct",
+          "material": "organ"
+        },
+        {
+          "id": "right_inferior_lobar_bronchus",
+          "name": "Right inferior lobar bronchus",
+          "material": "organ"
+        },
+        {
+          "id": "right_lateral_basal_bronchopulmonary_segment",
+          "name": "Right lateral basal bronchopulmonary segment",
+          "organ": "lungs",
+          "material": "lung"
+        },
+        {
+          "id": "right_lateral_basal_bronchus",
+          "name": "Right lateral basal bronchus",
+          "material": "organ"
+        },
+        {
+          "id": "right_lateral_bronchopulmonary_segmennt",
+          "name": "Right lateral bronchopulmonary segmennt",
+          "organ": "lungs",
+          "material": "lung"
+        },
+        {
+          "id": "right_lateral_bronchus",
+          "name": "Right lateral bronchus",
+          "material": "organ"
+        },
+        {
+          "id": "right_main_bronchus",
+          "name": "Right main bronchus",
+          "material": "organ"
+        },
+        {
+          "id": "right_medial_basal_bronchopulmonary_segment",
+          "name": "Right medial basal bronchopulmonary segment",
+          "organ": "lungs",
+          "material": "lung"
+        },
+        {
+          "id": "right_medial_basal_bronchus",
+          "name": "Right medial basal bronchus",
+          "material": "organ"
+        },
+        {
+          "id": "right_medial_bronchopulmonary_segment",
+          "name": "Right medial bronchopulmonary segment",
+          "organ": "lungs",
+          "material": "lung"
+        },
+        {
+          "id": "right_medial_bronchus",
+          "name": "Right medial bronchus",
+          "material": "organ"
+        },
+        {
+          "id": "right_middle_lobar_bronchus",
+          "name": "Right middle lobar bronchus",
+          "material": "organ"
+        },
+        {
+          "id": "right_ovary",
+          "name": "Right ovary",
+          "organ": "ovaries",
+          "material": "organ"
+        },
+        {
+          "id": "right_posterior_basal_bronchopulmonary_segment",
+          "name": "Right posterior basal bronchopulmonary segment",
+          "organ": "lungs",
+          "material": "lung"
+        },
+        {
+          "id": "right_posterior_basal_bronchus",
+          "name": "Right posterior basal bronchus",
+          "material": "organ"
+        },
+        {
+          "id": "right_posterior_bronchopulmonary_segment",
+          "name": "Right posterior bronchopulmonary segment",
+          "organ": "lungs",
+          "material": "lung"
+        },
+        {
+          "id": "right_posterior_bronchus",
+          "name": "Right posterior bronchus",
+          "material": "organ"
+        },
+        {
+          "id": "right_posteroinferior_segment",
+          "name": "Right posteroinferior segment",
+          "organ": "liver",
+          "material": "liver"
+        },
+        {
+          "id": "right_posterosuperior_segment",
+          "name": "Right posterosuperior segment",
+          "organ": "liver",
+          "material": "liver"
+        },
+        {
+          "id": "right_round_ligament_uterus",
+          "name": "Right round ligament of uterus",
+          "material": "tendon"
+        },
+        {
+          "id": "right_superior_bronchopulmonary_segment",
+          "name": "Right superior bronchopulmonary segment",
+          "organ": "lungs",
+          "material": "lung"
+        },
+        {
+          "id": "right_superior_bronchus",
+          "name": "Right superior bronchus",
+          "material": "organ"
+        },
+        {
+          "id": "right_superior_lobar_bronchus",
+          "name": "Right superior lobar bronchus",
+          "material": "organ"
+        },
+        {
+          "id": "right_ureter",
+          "name": "Right ureter",
+          "material": "organ"
+        },
+        {
+          "id": "right_uterosacral_ligament",
+          "name": "Right uterosacral ligament",
+          "material": "tendon"
+        },
+        {
+          "id": "heart_right_ventricle",
+          "name": "Right ventricle",
+          "organ": "heart",
+          "material": "heart"
+        },
+        {
+          "id": "round_ligament_liver",
+          "name": "Round ligament of liver",
+          "organ": "liver",
+          "material": "tendon"
+        },
+        {
+          "id": "sigmoid_colon",
+          "name": "Sigmoid colon",
+          "organ": "intestines",
+          "material": "intestine"
+        },
+        {
+          "id": "sphincter_heptopancreatic_ampulla",
+          "name": "Sphincter of heptopancreatic ampulla",
+          "organ": "intestines",
+          "material": "intestine"
+        },
+        {
+          "id": "splenic_flexure_colon",
+          "name": "Splenic flexure of colon",
+          "organ": "intestines",
+          "material": "intestine"
+        },
+        {
+          "id": "suprarenal_impression_liver",
+          "name": "Suprarenal impression of liver",
+          "organ": "liver",
+          "material": "liver"
+        },
+        {
+          "id": "suspensory_ligament_ovary_L",
+          "name": "Suspensory ligament of ovary",
+          "side": "L",
+          "material": "tendon"
+        },
+        {
+          "id": "suspensory_ligament_ovary_R",
+          "name": "Suspensory ligament of ovary",
+          "side": "R",
+          "material": "tendon"
+        },
+        {
+          "id": "suspensory_ligaments_L",
+          "name": "Suspensory ligaments",
+          "side": "L",
+          "organ": "breasts",
+          "material": "tendon"
+        },
+        {
+          "id": "suspensory_ligaments_R",
+          "name": "Suspensory ligaments",
+          "side": "R",
+          "organ": "breasts",
+          "material": "tendon"
+        },
+        {
+          "id": "tail_pancreas",
+          "name": "Tail of pancreas",
+          "material": "organ"
+        },
+        {
+          "id": "thyroid_cartilage",
+          "name": "Thyroid cartilage",
+          "material": "cartilage"
+        },
+        {
+          "id": "trachea",
+          "name": "Trachea",
+          "material": "organ"
+        },
+        {
+          "id": "tracheal_cartilage",
+          "name": "Tracheal cartilage",
+          "material": "cartilage"
+        },
+        {
+          "id": "transverse_colon",
+          "name": "Transverse colon",
+          "organ": "intestines",
+          "material": "intestine"
+        },
+        {
+          "id": "triangular_ligament_liver",
+          "name": "Triangular ligament of liver",
+          "organ": "liver",
+          "material": "tendon"
+        },
+        {
+          "id": "tricuspid_valve",
+          "name": "Tricuspid valve",
+          "organ": "heart",
+          "material": "heart"
+        },
+        {
+          "id": "trigone_urinary_bladder",
+          "name": "Trigone of urinary bladder",
+          "material": "organ"
+        },
+        {
+          "id": "ucinate_process1",
+          "name": "Ucinate process1",
+          "material": "organ"
+        },
+        {
+          "id": "ureteral_orifice_L",
+          "name": "Ureteral orifice",
+          "side": "L",
+          "material": "organ"
+        },
+        {
+          "id": "ureteral_orifice_R",
+          "name": "Ureteral orifice",
+          "side": "R",
+          "material": "organ"
+        },
+        {
+          "id": "urinary_bladder_neck_smooth_muscle",
+          "name": "Urinary bladder neck smooth muscle",
+          "material": "organ"
+        },
+        {
+          "id": "uterine_tube_infundibulum_L",
+          "name": "Uterine tube infundibulum",
+          "side": "L",
+          "material": "organ"
+        },
+        {
+          "id": "uterine_tube_infundibulum_R",
+          "name": "Uterine tube infundibulum",
+          "side": "R",
+          "material": "organ"
+        },
+        {
+          "id": "uterovesical_pouch",
+          "name": "Uterovesical pouch",
+          "material": "organ"
+        },
+        {
+          "id": "vagina",
+          "name": "Vagina",
+          "material": "organ"
+        },
+        {
+          "id": "ventral_pancreatic_duct",
+          "name": "Ventral pancreatic duct",
+          "material": "organ"
+        },
+        {
+          "id": "vermiform_appendix",
+          "name": "Vermiform appendix",
+          "organ": "intestines",
+          "material": "intestine"
+        }
+      ]
+    },
     {
       "id": "macro.muscles",
       "scale": "macro",
@@ -4289,7 +10427,8 @@
           "side": "R",
           "material": "muscle"
         }
-      ]
+      ],
+      "body": "male"
     },
     {
       "id": "macro.nervous",
@@ -8057,7 +14196,8 @@
           "organ": "eye",
           "material": "eyeClear"
         }
-      ]
+      ],
+      "body": "male"
     },
     {
       "id": "macro.skeleton",
@@ -12157,7 +18297,8 @@
           "side": "R",
           "material": "bone"
         }
-      ]
+      ],
+      "body": "male"
     },
     {
       "id": "macro.skin",
@@ -13717,7 +19858,8 @@
           "side": "R",
           "material": "skin"
         }
-      ]
+      ],
+      "body": "male"
     },
     {
       "id": "macro.vascular",
@@ -18560,7 +24702,8 @@
           "side": "R",
           "material": "vein"
         }
-      ]
+      ],
+      "body": "male"
     },
     {
       "id": "macro.viscera",
@@ -19392,7 +25535,8 @@
           "organ": "intestines",
           "material": "intestine"
         }
-      ]
+      ],
+      "body": "male"
     }
   ]
 }

@@ -1,6 +1,11 @@
 {
   "$comment": "Sources autorisées. Une source sans licence de cette liste est refusée par le pipeline et par scripts/check-manifest.mjs. Licences en identifiants SPDX.",
-  "allowedLicenses": ["CC0-1.0", "CC-BY-4.0", "CC-BY-SA-4.0", "CC-BY-SA-2.1-JP"],
+  "allowedLicenses": [
+    "CC-BY-4.0",
+    "CC-BY-SA-2.1-JP",
+    "CC-BY-SA-4.0",
+    "CC0-1.0"
+  ],
   "sources": {
     "z-anatomy": {
       "name": "Z-Anatomy",
@@ -18,6 +23,22 @@
       "license": "CC-BY-SA-2.1-JP",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.1/jp/",
       "attribution": "BodyParts3D © The Database Center for Life Science (DBCLS), licence CC BY-SA 2.1 Japon."
+    },
+    "hra-female": {
+      "name": "Human Reference Atlas — corps féminin",
+      "author": "Kristen Browne, Heidi Schlehlein (HuBMAP, NIH)",
+      "url": "https://humanatlas.io/3d-reference-library",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Corps féminin : Kristen Browne, Heidi Schlehlein. 2023. 3D Reference Organ Set for Female, v1.5. HuBMAP Human Reference Atlas, https://doi.org/10.48539/HBM352.BTSQ.586, CC BY 4.0. Segmenté à partir de la Visible Human Female (National Library of Medicine). Modifié pour l'Homme (décimation, renommage, matériaux)."
+    },
+    "du-vh-female": {
+      "name": "Visible Human Female — musculosquelette des membres inférieurs",
+      "author": "Thor E. Andreassen, Donald R. Hume, Landon D. Hamilton, Karen E. Walker, Sean E. Higinbotham, Kevin B. Shelburne (Center for Orthopaedic Biomechanics, University of Denver)",
+      "url": "https://doi.org/10.56902/COB.vh.2022.1",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Muscles du bassin et des membres inférieurs : Andreassen T. E. et al., « Three-dimensional lower extremity musculoskeletal geometry of the Visible Human Female and Male », Scientific Data 10, 34 (2023), https://doi.org/10.1038/s41597-022-01905-2 ; données https://doi.org/10.56902/COB.vh.2022.1, CC BY 4.0. Segmentés à partir des coupes de la Visible Human Female (NLM). Modifiés pour l'Homme (recalage os par os sur l'atlas, décimation, matériaux)."
     }
   }
 }

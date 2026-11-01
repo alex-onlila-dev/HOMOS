@@ -13,7 +13,9 @@
     "assets:check": "node scripts/check-manifest.mjs",
     "assets:preview": "blender -b --factory-startup --python-exit-code 1 --python pipeline/blender/render_preview.py --",
     "assets:test": "python3 -m unittest discover -s pipeline/tests",
-    "test": "vitest run"
+    "test": "vitest run",
+    "assets:build:female": "node scripts/build-assets.mjs --config pipeline/config/vh-female.json --source-id hra-female --source pipeline/sources/hra-female/3d-vh-f-united.glb --stl \"pipeline/sources/du-vh-female/Final 3D STL Models-stl\"",
+    "assets:list:female": "node scripts/build-assets.mjs --list --config pipeline/config/vh-female.json --source-id hra-female --source pipeline/sources/hra-female/3d-vh-f-united.glb --stl \"pipeline/sources/du-vh-female/Final 3D STL Models-stl\""
   },
   "dependencies": {
     "@react-three/drei": "9.114.0",

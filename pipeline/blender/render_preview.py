@@ -25,15 +25,19 @@ def parse_args():
     p.add_argument("--out", default="pipeline/build/preview.png")
     p.add_argument("--lod", type=int, default=1)
     p.add_argument("--preset", default="ecorche", help="Préréglage de vue du manifest, ou « none »")
+    p.add_argument("--body", default="male", help="Corps à rendre : male ou female")
     return p.parse_args(argv)
 
 
-def load_assets(manifest, public_root, level):
+def load_assets(manifest, public_root, level, body):
     for obj in list(bpy.data.objects):
         bpy.data.objects.remove(obj)
     scene = bpy.context.scene
     for asset in manifest["assets"]:
-        if asset["scale"] != "macro":
+        # Corps composite : ses propres assets plus ceux de son corps de base.
+        spec = manifest.get("bodies", {}).get(body, {})
+        bodies = {body, spec.get("base")}
+        if asset["scale"] != "macro" or asset.get("body", "male") not in bodies:
             continue
         lod = next((l for l in asset["lods"] if l["level"] == level), asset["lods"][0])
         before = set(bpy.data.objects)
@@ -48,6 +52,16 @@ def load_assets(manifest, public_root, level):
         x, y, z = asset["transform"]["position"]
         root.scale = (s, s, s)
         root.location = (x, -z, y)  # glTF (Y haut) -> Blender (Z haut)
+
+
+def hide_body_structures(manifest, body):
+    hidden = set(manifest.get("bodies", {}).get(body, {}).get("hide", []))
+    count = 0
+    for obj in bpy.data.objects:
+        if obj.type == "MESH" and obj.get("lhomme_id") in hidden:
+            obj.hide_render = True
+            count += 1
+    return count
 
 
 def apply_preset(manifest, name):
@@ -100,8 +114,8 @@ def main():
     args = parse_args()
     with open(args.manifest, encoding="utf-8") as f:
         manifest = json.load(f)
-    load_assets(manifest, os.path.dirname(os.path.dirname(os.path.abspath(args.manifest))), args.lod)
-    hidden = apply_preset(manifest, args.preset)
+    load_assets(manifest, os.path.dirname(os.path.dirname(os.path.abspath(args.manifest))), args.lod, args.body)
+    hidden = apply_preset(manifest, args.preset) + hide_body_structures(manifest, args.body)
     scene = bpy.context.scene
     setup_studio(scene)
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)

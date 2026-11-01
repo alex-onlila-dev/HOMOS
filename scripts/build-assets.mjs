@@ -1,5 +1,6 @@
 // Lance le pipeline Blender (pipeline/blender/export_systems.py) sur un fichier Z-Anatomy.
-// Usage : npm run assets:build -- --source chemin/Z-Anatomy.blend [--systems skeleton,viscera] [--list] [--no-draco]
+// Usage : npm run assets:build -- --source chemin/Z-Anatomy.blend [--config …json] [--source-id …] [--systems skeleton,viscera] [--list] [--no-draco]
+//         npm run assets:build:female  (corps féminin, Human Reference Atlas)
 // Blender est cherché dans $BLENDER, puis aux emplacements habituels, puis dans le PATH.
 import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, statSync } from 'node:fs';
@@ -12,6 +13,10 @@ function parseArgs(argv) {
   for (let i = 0; i < argv.length; i += 1) {
     const a = argv[i];
     if (a === '--source') args.source = argv[++i];
+    else if (a === '--config') args.config = argv[++i];
+    else if (a === '--source-id') args.sourceId = argv[++i];
+    else if (a === '--gltf') args.gltf = argv[++i];
+    else if (a === '--stl') args.stl = argv[++i];
     else if (a === '--systems') args.passthrough.push('--systems', argv[++i]);
     else if (a === '--list' || a === '--no-draco') args.passthrough.push(a);
     else throw new Error(`Option inconnue : ${a}`);
@@ -39,20 +44,29 @@ if (!source || !existsSync(source)) {
   process.exit(1);
 }
 
-// --source accepte un .blend ou un dossier de .fbx (export GitHub de Z-Anatomy).
+// --source accepte un .blend, un dossier de .fbx (Z-Anatomy) ou un .glb (Human Reference Atlas).
 const isFbxDir = statSync(source).isDirectory();
+const isGltf = /\.(glb|gltf)$/i.test(source);
+const config = args.config ?? 'pipeline/config/pipeline.json';
+const configName = config.split('/').pop().replace(/\.json$/, '');
 const blender = findBlender();
 const blenderArgs = [
-  '-b', '--factory-startup', ...(isFbxDir ? [] : [resolve(source)]),
+  '-b', '--factory-startup', ...(isFbxDir || isGltf ? [] : [resolve(source)]),
   '--python-exit-code', '1',
   '--python', join(ROOT, 'pipeline/blender/export_systems.py'),
   '--',
-  '--config', join(ROOT, 'pipeline/config/pipeline.json'),
+  '--config', resolve(ROOT, config),
+  '--source-id', args.sourceId ?? 'z-anatomy',
   '--sources', join(ROOT, 'pipeline/config/sources.json'),
   '--fma', join(ROOT, 'pipeline/config/fma.csv'),
   '--out', join(ROOT, 'public/assets'),
-  '--report', join(ROOT, 'pipeline/build/report.json'),
+  '--report', join(ROOT, `pipeline/build/report${configName === 'pipeline' ? '' : `-${configName}`}.json`),
   ...(isFbxDir ? ['--import-fbx', resolve(source)] : []),
+  ...(isGltf ? ['--import-gltf', resolve(source)] : []),
+  // Seconde source (corps composite) : .glb importé en plus du dossier FBX.
+  ...(args.gltf ? ['--import-gltf', resolve(args.gltf)] : []),
+  // Dossier de .stl (muscles de l'Université de Denver).
+  ...(args.stl ? ['--import-stl', resolve(args.stl)] : []),
   ...args.passthrough,
 ];
 

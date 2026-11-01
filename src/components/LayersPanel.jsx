@@ -2,12 +2,22 @@ import { useMemo } from 'react';
 import { LAYERS, ORGANS, SYSTEMS, fold } from '../data/anatomy';
 import { Search } from './Icons';
 
-export default function LayersPanel({ layers, onToggleLayer, skinOpacity, onSkinOpacity, ecorche, onEcorche, system, onSystem, structures, onSearchSelect }) {
+const BODIES = [
+  { id: 'male', label: 'Homme', source: 'Z-Anatomy (BodyParts3D)' },
+  { id: 'female', label: 'Femme', source: 'Visible Human Female (Human Reference Atlas), une seule donneuse' },
+];
+
+export default function LayersPanel({ body, bodySource, onBody, available, layers, onToggleLayer, skinOpacity, onSkinOpacity, ecorche, onEcorche, system, onSystem, structures, onSearchSelect }) {
   // Noms des organes (français) puis des structures réelles du manifest (nomenclature anglaise).
+  // Seulement les organes présents dans le corps affiché.
+  const organs = useMemo(() => {
+    const present = new Set([...structures.values()].map((s) => s.organ).filter(Boolean));
+    return Object.entries(ORGANS).filter(([id]) => present.has(id));
+  }, [structures]);
   const names = useMemo(() => [
-    ...Object.entries(ORGANS).map(([id, o]) => ({ id, name: o.name })),
+    ...organs.map(([id, o]) => ({ id, name: o.name })),
     ...[...structures.values()].map((s) => ({ id: s.id, name: s.name })),
-  ], [structures]);
+  ], [organs, structures]);
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -24,18 +34,36 @@ export default function LayersPanel({ layers, onToggleLayer, skinOpacity, onSkin
         <Search />
         <input id="recherche" name="q" type="search" placeholder="Organe, muscle, os…" list="organes" autoComplete="off" />
         <datalist id="organes">
-          {Object.values(ORGANS).map((o) => <option key={o.name} value={o.name} />)}
+          {organs.map(([id, o]) => <option key={id} value={o.name} />)}
         </datalist>
       </form>
+
+      <div className="group" style={{ gap: 8 }}>
+        <h2 className="section-title">Corps</h2>
+        <div className="seg" role="group" aria-label="Corps affiché">
+          {BODIES.map((b) => (
+            <button key={b.id} type="button" className="seg__item" style={{ flex: 1 }} aria-pressed={body === b.id} onClick={() => onBody(b.id)}>{b.label}</button>
+          ))}
+        </div>
+        <p className="toggle__hint">Source : {bodySource ?? BODIES.find((b) => b.id === body)?.source}</p>
+      </div>
 
       <div className="group">
         <h2 className="section-title">Couches</h2>
         {LAYERS.map((l) => (
-          <label key={l.id} className="toggle">
-            <span className="toggle__swatch" style={{ background: l.color }} />
-            <span className="toggle__label">{l.label}</span>
-            <input type="checkbox" checked={layers[l.id]} onChange={() => onToggleLayer(l.id)} />
-          </label>
+          available[l.id] ? (
+            <label key={l.id} className="toggle">
+              <span className="toggle__swatch" style={{ background: l.color }} />
+              <span className="toggle__label">{available[l.id]}</span>
+              <input type="checkbox" checked={layers[l.id]} onChange={() => onToggleLayer(l.id)} />
+            </label>
+          ) : (
+            <div key={l.id} className="toggle toggle--disabled">
+              <span className="toggle__swatch" style={{ background: l.color, opacity: 0.4 }} />
+              <span className="toggle__label">{l.label}</span>
+              <span className="badge">Absent de la source</span>
+            </div>
+          )
         ))}
         <label className="toggle">
           <span className="toggle__swatch" style={{ border: '1.5px dashed #94A3B8' }} />

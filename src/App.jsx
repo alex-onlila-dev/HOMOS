@@ -21,6 +21,7 @@ export default function App() {
   const [layers, setLayers] = useState({ skin: true, muscles: true, skeleton: true, viscera: true, vascular: true, nerves: true });
   const [skinOpacity, setSkinOpacity] = useState(0.2);
   const [ecorche, setEcorche] = useState(true);
+  const [body, setBody] = useState('male');
   const [selected, setSelected] = useState('heart');
   const [pathologyOpen, setPathologyOpen] = useState(false);
   const [sourcesOpen, setSourcesOpen] = useState(false);
@@ -43,7 +44,7 @@ export default function App() {
   const closeSources = useCallback(() => setSourcesOpen(false), []);
 
   // Tissu sous la sélection Macro : la plongée et les pathologies gardent ce contexte.
-  const diveTissue = tissueFor(selected, manifest.structures.get(selected));
+  const diveTissue = tissueFor(selected, manifest.byBody?.[body]?.structures.get(selected));
   const activeTissue = sim.snapshot?.tissue?.id;
 
   const dive = () => {
@@ -66,6 +67,8 @@ export default function App() {
       {scale === 'macro' && (
         <MacroScreen
           manifest={manifest}
+          body={body}
+          onBody={setBody}
           layers={layers}
           onToggleLayer={toggleLayer}
           skinOpacity={skinOpacity}

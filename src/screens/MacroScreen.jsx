@@ -12,6 +12,7 @@ const VIEW_LABELS = [
   { id: 'back', label: 'Dos' },
 ];
 
+const EMPTY = new Map();
 const reducedMotion = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 function LoadingChip() {
@@ -19,8 +20,9 @@ function LoadingChip() {
   return <span className="chip" aria-live="polite">{active ? `Chargement des modèles réels… ${Math.round(progress)} %` : 'Échelle 1x · LOD : équations globales'}</span>;
 }
 
-export default function MacroScreen({ manifest, layers, onToggleLayer, skinOpacity, onSkinOpacity, ecorche, onEcorche, selected, onSelect, snapshot, diveTissue, onDive, onPathology }) {
+export default function MacroScreen({ manifest, body, onBody, layers, onToggleLayer, skinOpacity, onSkinOpacity, ecorche, onEcorche, selected, onSelect, snapshot, diveTissue, onDive, onPathology }) {
   const viewer = useRef(null);
+  const bodyData = manifest.byBody?.[body];
   const [view, setView] = useState('front');
   const [autoRotate, setAutoRotate] = useState(false);
   const [panMode, setPanMode] = useState(false);
@@ -47,7 +49,11 @@ export default function MacroScreen({ manifest, layers, onToggleLayer, skinOpaci
         onEcorche={onEcorche}
         system={system}
         onSystem={setSystem}
-        structures={manifest.structures}
+        structures={bodyData?.structures ?? EMPTY}
+        available={bodyData?.layers ?? {}}
+        body={body}
+        bodySource={bodyData?.source}
+        onBody={onBody}
         onSearchSelect={select}
       />
 
@@ -73,6 +79,8 @@ export default function MacroScreen({ manifest, layers, onToggleLayer, skinOpaci
             <BodyViewer
               ref={viewer}
               manifest={manifest.manifest}
+              body={body}
+              hidden={bodyData?.hide}
               layers={layers}
               skinOpacity={skinOpacity}
               ecorche={ecorche}
@@ -97,7 +105,7 @@ export default function MacroScreen({ manifest, layers, onToggleLayer, skinOpaci
         </div>
       </section>
 
-      <DetailsPanel organId={selected} structure={manifest.structures.get(selected)} selection={selection} snapshot={snapshot} diveTissue={diveTissue} onDive={onDive} onPathology={onPathology} />
+      <DetailsPanel organId={selected} structure={bodyData?.structures.get(selected)} selection={selection} snapshot={snapshot} diveTissue={diveTissue} onDive={onDive} onPathology={onPathology} />
     </main>
   );
 }

@@ -33,6 +33,10 @@ for (const asset of manifest.assets ?? []) {
   if (!SCALES.includes(asset.scale)) errors.push(`${where} : échelle inconnue « ${asset.scale} »`);
   if (!allowedLicenses.includes(asset.license)) errors.push(`${where} : licence non autorisée « ${asset.license} »`);
   if (!sources[asset.source]) errors.push(`${where} : source « ${asset.source} » absente de pipeline/config/sources.json`);
+  for (const c of asset.credits ?? []) {
+    if (!allowedLicenses.includes(c.license)) errors.push(`${where} : crédit « ${c.source} » sous licence non autorisée « ${c.license} »`);
+    if (!c.attribution) errors.push(`${where} : crédit « ${c.source} » sans attribution`);
+  }
   for (const lod of asset.lods ?? []) {
     const file = join(PUBLIC, lod.path);
     if (!existsSync(file)) errors.push(`${where} : fichier introuvable ${lod.path}`);
@@ -45,4 +49,4 @@ if (errors.length) {
   errors.forEach((e) => console.error(`  - ${e}`));
   process.exit(1);
 }
-console.log(`Manifest valide : ${manifest.assets.length} assets, ${(bytes / 1e6).toFixed(1)} Mo, licences : ${[...new Set(manifest.assets.map((a) => a.license))].join(', ')}.`);
+console.log(`Manifest valide : ${manifest.assets.length} assets, ${(bytes / 1e6).toFixed(1)} Mo, licences : ${[...new Set(manifest.assets.flatMap((a) => [a.license, ...(a.credits ?? []).map((c) => c.license)]))].join(', ')}.`);

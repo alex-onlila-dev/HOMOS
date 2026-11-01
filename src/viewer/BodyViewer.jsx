@@ -119,7 +119,7 @@ function Studio() {
   );
 }
 
-const BodyViewer = forwardRef(function BodyViewer({ manifest, layers, skinOpacity, ecorche, selected, onSelect, focusKey, onSelection, autoRotate, panMode, alertOrgan }, ref) {
+const BodyViewer = forwardRef(function BodyViewer({ manifest, body, hidden, layers, skinOpacity, ecorche, selected, onSelect, focusKey, onSelection, autoRotate, panMode, alertOrgan }, ref) {
   const controls = useRef(null);
   const [anchors, setAnchors] = useState({});
   const [selection, setSelection] = useState(null);
@@ -169,7 +169,10 @@ const BodyViewer = forwardRef(function BodyViewer({ manifest, layers, skinOpacit
 
       <ModelBoundary>
         <AnatomyModel
+          key={body}
           manifest={manifest}
+          body={body}
+          hidden={hidden}
           layers={layers}
           skinOpacity={skinOpacity}
           ecorche={ecorche}

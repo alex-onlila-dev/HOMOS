@@ -1,0 +1,98 @@
+{
+  "$comment": "Corps féminin réel, une seule donneuse (Visible Human Female, NLM) : atlas HRA (peau, organes, seins, appareil génital interne, vaisseaux, colonne, bassin, os des jambes) + muscles du bassin et des membres inférieurs segmentés par l'Université de Denver (Andreassen et al., Scientific Data 2023, CC BY 4.0), recalés os sur os.",
+  "extends": "hra-female.json",
+  "stlImport": {
+    "collection": "du-vh-female",
+    "unitScale": 1.0
+  },
+  "$nameRewriteComment": "VHF_Left_Muscle_GluteusMaximus_smooth -> GluteusMaximus.Left -> « Gluteus Maximus » côté gauche.",
+  "nameRewrite": [
+    [
+      "^VHF_(Left|Right)_(?:Muscle|Bone|Cartilage|Ligament)_(\\w+?)_smooth$",
+      "\\2.\\1"
+    ]
+  ],
+  "splitCamelCase": true,
+  "$excludeRawComment": "Os, cartilages et ligaments de Denver : déjà fournis par l'atlas pour la même femme ; ils servent seulement de repères au recalage.",
+  "excludeRaw": "^VHF_(Left|Right)_(Bone|Cartilage|Ligament)_",
+  "systemsPrepend": [
+    {
+      "id": "muscles",
+      "label": "Muscles (bassin, membres inférieurs, œil)",
+      "collections": "^du-vh-female$"
+    }
+  ],
+  "registration": {
+    "method": "similarity",
+    "source": "du-vh-female",
+    "target": "3d-vh-f-united",
+    "$pairsComment": "Initialisation globale (échelle comprise) sur le seul bassin, segment rigide commun aux deux jeux ; les membres sont recalés ensuite os par os (même femme ; Denver en mm, repère des coupes « gaucher » ; atlas en m).",
+    "pairs": [
+      [
+        "^pelvis_L$",
+        "^(ilium|ischium|pubis)_compact_bone_L$"
+      ],
+      [
+        "^pelvis_R$",
+        "^(ilium|ischium|pubis)_compact_bone_R$"
+      ],
+      [
+        "^sacrum(_L)?$",
+        "^sacrum$"
+      ],
+      [
+        "^coccyx(_L)?$",
+        "^coccyx$"
+      ]
+    ],
+    "$reflectionComment": "Le repère des coupes de Denver est « gaucher » (gauche et droite inversées en x par rapport à l'atlas) : l'ajustement doit pouvoir inclure une symétrie.",
+    "allowReflection": true,
+    "maxRmsMm": 15,
+    "$segmentsComment": "Les jambes n'ont pas la même posture dans les deux jeux : chaque os est recalé par ICP sur le même os de l'atlas, puis les muscles suivent leurs os (mélange progressif aux articulations).",
+    "segments": [
+      {
+        "label": "bassin",
+        "source": "^(pelvis_[LR]|sacrum(_L)?|coccyx(_L)?)$",
+        "target": "^((ilium|ischium|pubis)_compact_bone_[LR]|sacrum|coccyx)$"
+      },
+      {
+        "label": "fémur gauche",
+        "source": "^femur_L$",
+        "target": "^femur_L$"
+      },
+      {
+        "label": "fémur droit",
+        "source": "^femur_R$",
+        "target": "^femur_R$"
+      },
+      {
+        "label": "jambe gauche",
+        "source": "^(tibia|fibula)_L$",
+        "target": "^(tibia|fibula)_L$"
+      },
+      {
+        "label": "jambe droite",
+        "source": "^(tibia|fibula)_R$",
+        "target": "^(tibia|fibula)_R$"
+      },
+      {
+        "label": "rotule gauche",
+        "source": "^patella_L$",
+        "target": "^patella_L$"
+      },
+      {
+        "label": "rotule droite",
+        "source": "^patella_R$",
+        "target": "^patella_R$"
+      }
+    ],
+    "maxSegmentRmsMm": 6,
+    "blendFalloff": 4,
+    "$segmentScaleComment": "Les organes de l'atlas ont été mis à l'échelle un à un (fémur de l'atlas 421 mm, de Denver 434 mm à l'échelle du bassin) : l'échelle de chaque os est fixée par le rapport de ses longueurs mesurées le long de son grand axe, puis l'ICP est rigide.",
+    "segmentScaleRange": "extent"
+  },
+  "$rootSourcesComment": "Crédit par collection d'origine : les structures importées des STL de Denver créditent cette source en plus de l'atlas.",
+  "rootSources": {
+    "du-vh-female": "du-vh-female"
+  }
+}

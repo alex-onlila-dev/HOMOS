@@ -37,6 +37,28 @@ export const ORGANS = {
     ],
     status: 'ok',
   },
+  // Organes du corps féminin (Visible Human Female) : pas de constantes simulées.
+  uterus: {
+    name: 'Utérus',
+    system: 'Appareil reproducteur',
+    location: 'Petit bassin',
+    vitals: [],
+    status: 'ok',
+  },
+  ovaries: {
+    name: 'Ovaires',
+    system: 'Appareil reproducteur',
+    location: 'Fosses ovariennes',
+    vitals: [],
+    status: 'ok',
+  },
+  breasts: {
+    name: 'Seins',
+    system: 'Glandes mammaires',
+    location: 'Paroi thoracique antérieure',
+    vitals: [],
+    status: 'ok',
+  },
   heart: {
     name: 'Cœur',
     system: 'Système cardiovasculaire',

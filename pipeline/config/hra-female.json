@@ -1,0 +1,94 @@
+{
+  "$comment": "Corps féminin : Human Reference Atlas (HuBMAP), ensemble « United, Female v1.5 », segmenté sur la Visible Human Female (NLM). Hérite de pipeline.json (matériaux, LOD, Draco, préréglages). Source incomplète : ni muscles du tronc et des membres, ni squelette complet.",
+  "extends": "pipeline.json",
+  "body": "female",
+  "assetPrefix": "macro-female",
+  "replacePrefix": true,
+  "$bodiesComment": "Corps réel d'une seule donneuse : plus de corps composite.",
+  "bodies": { "female": null },
+  "$targetHeightComment": "null : échelle réelle de la source (en mètres, ~1,67 m).",
+  "targetHeight": null,
+  "stripPrefix": "^(VH_F_|Allen_)",
+  "humanizeNames": true,
+
+  "exclude": {
+    "$comment": "Placenta à terme et ganglion « Yao » : organes de référence placés hors contexte (pas de grossesse ; reconstruction d'un autre jeu de données). Ils n'appartiennent pas au corps de la donneuse.",
+    "collections": "placenta|^Yao_",
+    "names": "^(cross section|label|text|camera|light)\\b"
+  },
+
+  "systems": [
+    {
+      "id": "skin",
+      "label": "Peau",
+      "layer": "skin",
+      "groups": "^skin(_|$)",
+      "collections": "integumentary",
+      "material": "skin"
+    },
+    {
+      "id": "skeleton",
+      "label": "Squelette (partiel)",
+      "layer": "skeleton",
+      "collections": "skeletal",
+      "material": "bone"
+    },
+    {
+      "id": "muscles",
+      "label": "Muscles (œil, genou)",
+      "layer": "muscles",
+      "collections": "muscular",
+      "material": "muscle"
+    },
+    {
+      "id": "nervous",
+      "label": "Système nerveux",
+      "layer": "nerves",
+      "collections": "nervous",
+      "material": "nerve"
+    },
+    {
+      "id": "vascular",
+      "label": "Réseau vasculaire",
+      "layer": "vascular",
+      "collections": "circulatory|lymphatic",
+      "material": "artery"
+    },
+    {
+      "id": "viscera",
+      "label": "Viscères",
+      "layer": "viscera",
+      "groups": "^(heart|mammary_gland(_[LR])?)$",
+      "collections": "digestive|respiratory|reproductive|urinary",
+      "material": "organ"
+    }
+  ],
+
+  "organs": {
+    "heart": "^heart$",
+    "lungs": "^lungs$",
+    "liver": "^liver$",
+    "intestines": "^(colon|small_intestine|duodenum)$",
+    "brain": "^brain$",
+    "eye": "^eye(_[LR])?$",
+    "uterus": "^uterus$",
+    "ovaries": "^ovary(_[LR])?$",
+    "breasts": "^mammary_gland(_[LR])?$"
+  },
+  "organMaterials": {
+    "heart": "heart",
+    "lungs": "lung",
+    "liver": "liver",
+    "intestines": "intestine",
+    "brain": "brain",
+    "eye": "eye",
+    "breasts": "gland"
+  },
+  "$aliasesComment": "Cavités cardiaques : mêmes identifiants que le corps masculin (la simulation cardiaque les anime).",
+  "aliases": {
+    "left_ventricle": "heart_left_ventricle",
+    "right_ventricle": "heart_right_ventricle",
+    "left_cardiac_atrium": "heart_left_atrium",
+    "right_cardiac_atrium": "heart_right_atrium"
+  }
+}

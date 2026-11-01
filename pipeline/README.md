@@ -26,6 +26,11 @@ npm run assets:check
 npm run assets:preview
 npm run assets:preview -- --preset none --lod 0
 
+# Corps féminin (Visible Human Female : atlas HRA + muscles de l'Université de Denver)
+npm run assets:list:female
+npm run assets:build:female
+npm run assets:preview -- --body female --out pipeline/build/preview-female.png
+
 # Tests de la nomenclature (sans Blender)
 npm run assets:test
 ```
@@ -84,8 +89,29 @@ Chaque FBX devient une collection (« SkeletalSystem100.fbx » donne « Skeletal
 ## Limites connues
 
 - **Peau.** Elle provient de « Regions of human body » : la surface est découpée en 252 régions (cuisse, avant-bras…). Ce n'est pas une enveloppe d'un seul tenant, mais ces régions se raccordent.
-- **Corps féminin.** BodyParts3D, et donc Z-Anatomy, provient d'un modèle **masculin**. Un corps féminin complet comme celui de l'image de référence n'existe pas dans ces sources. Il faudra une autre source réelle, sous licence compatible, à identifier avant toute intégration.
+- **Corps masculin seulement.** BodyParts3D, et donc Z-Anatomy, provient d'un donneur masculin. Le corps féminin vient d'autres sources (voir « Corps féminin »).
 - **Systèmes vasculaire et lymphatique.** Ils sont regroupés dans le même fichier (`vascular`) ; les ganglions ont leur propre couleur.
+
+## Corps féminin
+
+C'est le corps réel d'**une seule donneuse**, la Visible Human Female de la National Library of Medicine. Config : `config/vh-female.json`, qui hérite de `hra-female.json`, elle-même héritant de `pipeline.json`.
+
+Il combine deux sources :
+- **Human Reference Atlas** (HuBMAP, CC BY 4.0) : peau, seins, utérus, ovaires et trompes, organes, yeux, cerveau, moelle épinière, vaisseaux, colonne, bassin et os des jambes.
+- **Université de Denver** (Andreassen et al., *Scientific Data* 2023, CC BY 4.0) : 76 muscles du bassin et des membres inférieurs, segmentés sur les coupes de la même femme. Leur archive « Final 3D STL Models » se décompresse dans `sources/du-vh-female/`.
+
+Le recalage des muscles de Denver sur l'atlas se fait en deux temps :
+1. **Similitude globale** sur le bassin et le sacrum (environ 2 mm d'écart). Elle comprend une symétrie, parce que le repère des coupes de Denver est « gaucher ».
+2. **Recalage os par os par ICP** (fémurs, tibias et fibulas, rotules), car les jambes n'ont pas la même posture dans les deux jeux. Écart de 3 à 5,5 mm par os. L'échelle de chaque os vient du rapport de ses longueurs mesurées. Chaque sommet de muscle suit ses os les plus proches, avec un mélange progressif aux articulations.
+
+L'export échoue si un os dépasse 6 mm d'écart. Les os, cartilages et ligaments de Denver ne servent que de repères : ceux de l'atlas sont conservés.
+
+**Absents de toute source libre** : muscles du tronc et des membres supérieurs, squelette du thorax et des bras, vagin et vulve, nerfs périphériques.
+
+```bash
+npm run assets:build:female
+npm run assets:preview -- --body female --preset none --out pipeline/build/preview-female.png
+```
 
 ## Licences
 

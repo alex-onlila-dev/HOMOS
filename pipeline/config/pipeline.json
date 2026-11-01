@@ -1,5 +1,7 @@
 {
   "$comment": "Règles du pipeline Z-Anatomy -> .glb. Les expressions régulières sont insensibles à la casse. Lancer d'abord `npm run assets:list` pour voir les collections réelles du fichier source.",
+  "body": "male",
+  "assetPrefix": "macro",
   "targetHeight": 1.75,
   "mergeDistance": 0.00001,
   "minTrianglesToDecimate": 300,
